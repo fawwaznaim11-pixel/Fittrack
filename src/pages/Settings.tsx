@@ -7,6 +7,7 @@ import { useToast } from '../store/toast';
 import { Button, Card, CardHeader, PageHeader, Segmented, Stepper, Toggle, useConfirm } from '../components/ui';
 import { GoalFields, LimitationFields, PersonalFields, ScheduleFields, validateProfile, type Errors } from '../components/ProfileFields';
 import BodyStats from '../components/BodyStats';
+import InstallCard from '../components/InstallCard';
 import { upsertWeight } from '../components/WeightLogger';
 import { generatePlan } from '../lib/generator';
 import { suggestedTargets } from '../lib/calculations';
@@ -135,6 +136,8 @@ export default function SettingsPage() {
         </div>
 
         <div className="space-y-4">
+          <InstallCard />
+
           <Card>
             <CardHeader title="Preferences" />
             <div className="mb-3 flex items-center justify-between">

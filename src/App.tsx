@@ -16,6 +16,7 @@ import ProgressPage from './pages/Progress';
 import MeasurementsPage from './pages/Measurements';
 import NutritionPage from './pages/Nutrition';
 import SettingsPage from './pages/Settings';
+import PwaUpdate from './components/PwaUpdate';
 
 function FullScreen({ children }: { children: React.ReactNode }) {
   return <div className="grid min-h-screen place-items-center px-4">{children}</div>;
@@ -86,6 +87,7 @@ export default function App() {
       <ConfirmProvider>
         <AuthProvider>
           <Gate />
+          <PwaUpdate />
         </AuthProvider>
       </ConfirmProvider>
     </ToastProvider>

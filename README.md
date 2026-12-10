@@ -89,3 +89,14 @@ FITTRACK is a static single-page app — `npm run build` produces `dist/`, which
 - **Supabase (optional):** add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as environment variables in the host's project settings, redeploy, and add your live URL (plus `/reset-password`) to Supabase → Authentication → URL Configuration.
 
 Without the Supabase variables the live site runs in local mode: each visitor's data stays in their own browser.
+
+## Install as an app (PWA)
+
+FITTRACK is an installable Progressive Web App. Once it's deployed over HTTPS (Netlify/Vercel):
+
+- **Android / Chrome / Edge:** open the site, then tap **Install** in Settings → *Install app*, or use the browser menu → *Install app* / *Add to Home screen*.
+- **iPhone / iPad:** open the site in **Safari**, tap **Share**, then **Add to Home Screen**.
+
+The installed app opens full-screen with its own icon and works offline. Workouts are logged locally and sync to Supabase once you're back online (in cloud mode). When a new version is deployed, a "New version available — Reload" banner appears.
+
+The service worker caches only the app's own files and Google Fonts. Supabase API, auth and storage requests are never cached. The icons are in `public/`, and the manifest and caching rules are in `vite.config.ts`.
