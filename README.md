@@ -104,3 +104,10 @@ The service worker caches only the app's own files and Google Fonts. Supabase AP
 ## Exercise photos
 
 124 of the 152 exercises show start and end position photos, which alternate like a slow animation. The photos come from [free-exercise-db](https://github.com/yuhonas/free-exercise-db), which is released into the public domain under the Unlicense. They are stored as compressed WebP files in `public/exercises/`, and `src/data/exerciseImages.ts` maps each exercise to its photos. Some exercises show a close variation, and those are labelled "Similar variation shown". Exercises without a photo show the muscle map. Photos are cached for offline use as they're viewed.
+
+## Staying signed in and offline use
+
+- **Sign-in:** you sign in once per device and stay signed in. If the sign-in can't be renewed because the device is offline or on a weak connection, the app keeps you signed in and renews it once the connection returns. You only see the login screen if the sign-in is truly invalid, for example after a password change. **Log out** now signs out only the device you're using.
+- **Offline (cloud mode):** a copy of your data is kept on the device. The app opens from it straight away, syncs in the background, and shows "Offline — will sync when back online" when the server can't be reached. When it reconnects, the app uploads only the changes made on that device, so changes made on your other devices are kept.
+- **Storage:** the app asks the browser to keep its stored data, so the browser doesn't clear it when space runs low. On iPhone, add FITTRACK to the home screen, because Safari can clear a website's saved data after 7 days without a visit, but not data for a home-screen app.
+- **Supabase settings:** for sessions that never expire, keep *Authentication → Sessions → Time-box user sessions* and *Inactivity timeout* turned off. They're off by default.

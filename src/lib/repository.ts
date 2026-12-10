@@ -200,6 +200,15 @@ function sb() {
   return supabase;
 }
 
+/**
+ * Without a usable sign-in, supabase-js falls back to the anonymous key and row-level security
+ * returns empty tables, which would look like "no data". Treat that as "can't reach the server yet".
+ */
+async function requireSession() {
+  const { data } = await sb().auth.getSession();
+  if (!data.session) throw new Error('Network error: sign-in could not be renewed yet');
+}
+
 async function selectAll(table: string, uid: string): Promise<Row[]> {
   const { data, error } = await sb().from(table).select('*').eq('user_id', uid);
   if (error) throw new Error(`${table}: ${error.message}`);
@@ -211,6 +220,7 @@ const nOpt = (v: unknown): number | undefined => (v == null ? undefined : Number
 
 export const supabaseRepository: Repository = {
   async load(uid) {
+    await requireSession();
     const names = ['user_profiles', 'exercises', 'user_equipment', 'workout_plans', 'workout_days', 'workout_exercises', 'workout_sessions', 'session_exercises', 'exercise_sets', 'weight_history', 'body_measurements', 'nutrition_logs', 'water_logs', 'personal_records', 'favourite_exercises', 'progress_photos'];
     const results = await Promise.all(names.map((t) => selectAll(t, uid)));
     const T = Object.fromEntries(names.map((t, i) => [t, results[i]])) as Record<string, Row[]>;
@@ -324,6 +334,7 @@ export const supabaseRepository: Repository = {
   },
 
   async save(uid, prev, next) {
+    await requireSession();
     const client = sb();
     const plans = TABLES.map((spec) => {
       const before = new Map(spec.rows(prev, uid).map((r) => [keyOf(r, spec.keyCols), r]));

@@ -65,13 +65,13 @@ function ActiveWorkoutPill() {
 }
 
 function SyncStatus() {
-  const { saving, syncError } = useData();
+  const { saving, syncError, offline, syncing } = useData();
   const { mode, user } = useAuth();
   return (
     <div className="flex items-center gap-2 px-1 text-xs text-muted" title={syncError ?? undefined}>
-      {mode === 'local' ? <HardDrive className="h-3.5 w-3.5" /> : syncError ? <CloudOff className="h-3.5 w-3.5 text-danger" /> : <Cloud className="h-3.5 w-3.5" />}
+      {mode === 'local' ? <HardDrive className="h-3.5 w-3.5" /> : offline ? <CloudOff className="h-3.5 w-3.5" /> : syncError ? <CloudOff className="h-3.5 w-3.5 text-danger" /> : <Cloud className="h-3.5 w-3.5" />}
       <span className="truncate">
-        {mode === 'local' ? 'Saved on this device' : syncError ? 'Sync error — retrying on next change' : saving ? 'Saving…' : `Synced · ${user?.email ?? ''}`}
+        {mode === 'local' ? 'Saved on this device' : offline ? 'Offline — will sync when back online' : syncError ? 'Sync error — retrying on next change' : saving || syncing ? 'Syncing…' : `Synced · ${user?.email ?? ''}`}
       </span>
     </div>
   );
