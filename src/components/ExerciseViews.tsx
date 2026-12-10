@@ -4,6 +4,8 @@ import type { Exercise } from '../types';
 import { useData } from '../store/data';
 import { Badge, Button, Modal } from './ui';
 import BodyMap from './BodyMap';
+import { ExerciseDemo, ExerciseThumb } from './ExerciseDemo';
+import { exerciseImages } from '../data/exerciseImages';
 import { MUSCLE_LABEL } from '../data/exercises';
 import { REQ_LABEL, canPerform, hasReq } from '../data/equipment';
 import { allExercises, alternatives, isAvoided } from '../lib/exerciseDb';
@@ -75,6 +77,7 @@ export function ExerciseDetailModal({ exercise, onClose, onSelect }: { exercise:
         ) : undefined
       }
     >
+      {exerciseImages(ex.id) && <ExerciseDemo exercise={ex} className="mb-6 aspect-[3/2] max-h-[50vh] w-full" />}
       <div className="grid gap-6 md:grid-cols-[220px_1fr]">
         <div className="space-y-3">
           <div className="rounded-2xl bg-gradient-to-b from-surface2 to-surface p-4">
@@ -186,8 +189,8 @@ export function ExercisePicker({ open, onClose, onPick, title = 'Choose exercise
       }}
       className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition hover:bg-surface2"
     >
-      <div className="h-10 w-10 shrink-0 rounded-lg bg-surface2 p-1">
-        <BodyMap primary={e.muscle} secondary={e.secondary} className="h-full" showBack={false} />
+      <div className="h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-surface2">
+        <ExerciseThumb exercise={e} className="!p-0.5" />
       </div>
       <div className="min-w-0 flex-1">
         <div className="truncate text-sm font-semibold">{e.name}</div>

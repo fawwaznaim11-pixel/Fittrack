@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
@@ -29,6 +30,8 @@ import { useData } from '../store/data';
 import { useToast } from '../store/toast';
 import { Badge, Button, Card, CardHeader, EmptyState, Modal, PageHeader, Textarea, useConfirm } from '../components/ui';
 import BodyMap from '../components/BodyMap';
+import { ExerciseDemo } from '../components/ExerciseDemo';
+import { exerciseImages } from '../data/exerciseImages';
 import { ExerciseDetailModal, ExercisePicker } from '../components/ExerciseViews';
 import WorkoutHistory from '../components/WorkoutHistory';
 import { alternatives, getExercise } from '../lib/exerciseDb';
@@ -450,9 +453,10 @@ function ActiveWorkout({ onFinished }: { onFinished: (id: string) => void }) {
           {!cur || !ex ? (
             <EmptyState icon={<Dumbbell className="h-5 w-5" />} title="No exercises yet" description="Add an exercise to start logging sets." action={<Button onClick={() => setPicker({ mode: 'add', suggested: [] })}>Add exercise</Button>} />
           ) : (
-            <Card key={cur.id} className="p-0">
+            <Card key={cur.id} className="overflow-hidden p-0">
+              {exerciseImages(ex.id) && <ExerciseDemo exercise={ex} className="aspect-[16/10] max-h-72 w-full !rounded-none" />}
               <div className="flex gap-4 p-5">
-                <div className="hidden h-32 w-36 shrink-0 rounded-2xl bg-surface2 p-2 sm:block">
+                <div className={clsx('hidden h-32 w-36 shrink-0 rounded-2xl bg-surface2 p-2', !exerciseImages(ex.id) && 'sm:block')}>
                   <BodyMap primary={ex.muscle} secondary={ex.secondary} className="h-full" />
                 </div>
                 <div className="min-w-0 flex-1">

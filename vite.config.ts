@@ -38,6 +38,12 @@ export default defineConfig({
         // Supabase API/auth/storage requests are never cached; only static assets and fonts are.
         runtimeCaching: [
           {
+            // Exercise demo photos: cached as they're viewed, not downloaded up front.
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/exercises/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'exercise-images', expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 90 } },
+          },
+          {
             urlPattern: ({ url }) => url.origin === 'https://fonts.googleapis.com',
             handler: 'StaleWhileRevalidate',
             options: { cacheName: 'google-fonts-css' },

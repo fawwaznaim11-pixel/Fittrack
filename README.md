@@ -100,3 +100,7 @@ FITTRACK is an installable Progressive Web App. Once it's deployed over HTTPS (N
 The installed app opens full-screen with its own icon and works offline. Workouts are logged locally and sync to Supabase once you're back online (in cloud mode). When a new version is deployed, a "New version available — Reload" banner appears.
 
 The service worker caches only the app's own files and Google Fonts. Supabase API, auth and storage requests are never cached. The icons are in `public/`, and the manifest and caching rules are in `vite.config.ts`.
+
+## Exercise photos
+
+124 of the 152 exercises show start and end position photos, which alternate like a slow animation. The photos come from [free-exercise-db](https://github.com/yuhonas/free-exercise-db), which is released into the public domain under the Unlicense. They are stored as compressed WebP files in `public/exercises/`, and `src/data/exerciseImages.ts` maps each exercise to its photos. Some exercises show a close variation, and those are labelled "Similar variation shown". Exercises without a photo show the muscle map. Photos are cached for offline use as they're viewed.

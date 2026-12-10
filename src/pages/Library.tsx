@@ -4,7 +4,7 @@ import type { Difficulty, Exercise, ExerciseType, MuscleGroup, Req } from '../ty
 import { useData } from '../store/data';
 import { useToast } from '../store/toast';
 import { Badge, Button, EmptyState, PageHeader, Select, useConfirm } from '../components/ui';
-import BodyMap from '../components/BodyMap';
+import { ExerciseThumb } from '../components/ExerciseDemo';
 import { DIFF_TONE, ExerciseDetailModal, FavouriteButton } from '../components/ExerciseViews';
 import CustomExerciseForm from '../components/CustomExerciseForm';
 import { MUSCLE_LABEL, MUSCLE_ORDER } from '../data/exercises';
@@ -153,8 +153,8 @@ export default function LibraryPage() {
                 onKeyDown={(ev) => (ev.key === 'Enter' || ev.key === ' ') && (ev.preventDefault(), setDetail(e))}
                 className="card group flex cursor-pointer gap-4 p-4 transition hover:border-lime/40"
               >
-                <div className="h-24 w-24 shrink-0 rounded-xl bg-surface2 p-1.5 transition group-hover:bg-lime/5">
-                  <BodyMap primary={e.muscle} secondary={e.secondary} className="h-full" />
+                <div className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-surface2">
+                  <ExerciseThumb exercise={e} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-1">
