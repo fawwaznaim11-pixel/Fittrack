@@ -1,0 +1,81 @@
+# FITTRACK — Personal Fitness Tracker & Smart Workout Planner
+
+A fully working fitness web app: personalised workout generation, set-by-set workout logging with a rest timer, a 150+ exercise library, equipment-aware programming, progress charts, body measurements, progress photos, nutrition tracking and progressive-overload recommendations.
+
+Built with **React 18 + TypeScript + Vite + Tailwind CSS + Recharts + Lucide**, with an optional **Supabase (PostgreSQL + Auth + Storage)** backend.
+
+---
+
+## Quick start
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # type-check + production build into dist/
+```
+
+With no configuration the app runs in **local mode**: everything works and is saved privately in the browser (localStorage, with progress photos in IndexedDB). To get real accounts, login, password recovery and cloud sync, connect Supabase (below).
+
+## Features
+
+| Area | What it does |
+|---|---|
+| **Onboarding** | 6-step wizard: personal info (validated), goal, experience, days/week, session length, location, equipment presets, limitations. Shows BMI (with disclaimer), weight-to-target, estimated maintenance calories and protein before generating a plan. |
+| **Smart workout generator** | Chooses a split for your experience *and* schedule (Full Body, Upper/Lower, PPL, PPL+UL hybrid, Arnold, Bro). Beginners never get advanced splits and are capped at 4 lifting days (extra days become light conditioning). Fills movement-pattern slots (squat, hinge, push, pull…) only with exercises your equipment supports and your limitations allow, sets reps/rest by goal, trims volume to fit your session length, schedules rest days, and adds warm-up/cool-down. |
+| **Plan editing** | Generate new routine, regenerate a single day, replace exercises (ranked alternatives), edit sets/reps/rest/notes, reorder, add library or custom exercises, add/move/rename/remove days, change split, reset schedule. Auto-saved. |
+| **Equipment** | 23 items in 5 categories with quantities and notes. Owning **one** dumbbell unlocks single-arm/goblet/single-leg work and excludes exercises needing a pair. Detects plan exercises you can no longer do and offers auto-replace or regenerate. |
+| **Exercise library** | 152 exercises across 13 categories, each with muscles, equipment, difficulty, step-by-step instructions, sets/reps guidance, common mistakes and alternatives, plus a front/back anatomy illustration highlighting target muscles. Search, filters (muscle, equipment, difficulty, type), favourites, custom exercises. |
+| **Workout tracker** | Live session timer, set table with previous performance, weight/reps entry, complete/undo sets, add/remove sets, skip, replace, add exercises, report pain, rest timer (start/pause/±15s/reset, auto-start, sound + vibration). Survives page reloads. Post-workout feedback → summary with duration, sets, reps, volume, new PRs and an **estimated** calorie figure. |
+| **Smart progression** | Per exercise: increase load when the top of the rep range is hit on all sets, add reps when within range, add a set / harder variation for bodyweight, hold or deload (~10%) when the range is missed repeatedly, rest-time advice when reps fall off. **Never** progresses after reported pain, poor recovery or a session marked too hard. |
+| **Progress** | Week / Month / 3M / 6M / Year ranges; workouts, sets, volume and minutes charts; body-weight trend and log; strength chart (Epley e1RM or reps) per exercise; personal-records table with trend; weekly streaks; workout history with details and delete. |
+| **Body measurements** | 10 measurements by date, edit/delete, history table, per-measurement charts, private progress photos (compressed client-side). |
+| **Nutrition** | Goal-based estimated targets (Mifflin–St Jeor × activity), fully customisable; food log by meal with quick re-add; calorie ring, macro bars, water tracker; 7-day chart; educational notes with a clear "not medical advice" disclaimer. |
+| **Dashboard** | Greeting, date, goal, current/target weight, weekly workouts, streak, total volume, weekly completion ring, today's workout with Start button (or rest-day options), recovery reminder, upcoming workout, tip of the day, weight chart, recent PRs, weekly activity, body overview. Updates live. |
+| **Settings** | Edit profile (offers plan regeneration when training-relevant fields change), dark/light theme, rest-timer preferences, JSON export/import, delete all data, logout. |
+
+## Connecting Supabase
+
+1. Create a project at [supabase.com](https://supabase.com).
+2. In **SQL Editor**, run `supabase/schema.sql`, then `supabase/seed.sql` (equipment catalogue + 152 exercises). Both are idempotent and can be re-run.
+3. In **Authentication → URL Configuration**, set *Site URL* to your app URL and add `<your-url>/reset-password` to *Redirect URLs* (needed for password recovery emails).
+4. Copy `.env.example` to `.env` and fill in **Project URL** and **anon public key** (Project Settings → API):
+   ```
+   VITE_SUPABASE_URL=https://xxxx.supabase.co
+   VITE_SUPABASE_ANON_KEY=eyJ...
+   ```
+5. Restart `npm run dev`. The app now shows sign-up / sign-in / forgot-password screens and syncs to the database.
+
+**Security:** the anon key is designed to be public; all protection comes from Row Level Security. Every user-owned table has an "owner only" policy (`user_id = auth.uid()`), child rows (plan days, plan exercises, session exercises, sets) can only be attached to parents you own, and the `progress-photos` storage bucket is private with per-user folder policies. **Never** put the `service_role` key in the frontend or `.env` of this app.
+
+### Database tables
+
+`users`, `user_profiles`, `equipment`, `user_equipment`, `exercises` (built-in rows have `user_id = null`; custom ones belong to a user), `workout_plans → workout_days → workout_exercises`, `workout_sessions → session_exercises → exercise_sets`, `body_measurements`, `weight_history`, `nutrition_logs`, `water_logs`, `personal_records`, `favourite_exercises`, `progress_photos`.
+
+The client keeps an in-memory copy of your data and syncs changes with a debounced diff (upserts parents first, deletes children first), so the UI stays instant.
+
+## Project structure
+
+```
+src/
+  App.tsx                 auth gate → onboarding → routed app
+  types.ts                domain model
+  data/                   exercise library, equipment catalogue, tips
+  lib/
+    generator.ts          split selection, slot filling, prescriptions, duration fitting
+    progression.ts        progressive-overload recommendations
+    stats.ts              volume, PRs, streaks, chart series, recovery reminders
+    calculations.ts       BMI, BMR/TDEE, protein & macro targets, e1RM, calorie estimate
+    exerciseDb.ts         lookups, limitation filtering, alternatives
+    repository.ts         local + Supabase repositories (normalized-table sync)
+    supabase.ts, idb.ts
+  store/                  auth, data (debounced persistence), toasts
+  components/             UI kit, layout, charts, body-map illustration, shared views
+  pages/                  Dashboard, Plan, Workout, Library, Equipment, Progress,
+                          Measurements, Nutrition, Settings, Auth, Onboarding
+supabase/                 schema.sql (tables + RLS + storage), seed.sql (generated)
+scripts/generate-seed.ts  regenerates seed.sql from src/data (npm run seed:sql)
+```
+
+## Health & safety notes
+
+BMI is shown only as a general screening number with a disclaimer and is never used to set workout difficulty. Limitations filter exercises out; the app does not diagnose conditions or prescribe rehabilitation. Calorie, macro and calories-burned figures are labelled as estimates.
