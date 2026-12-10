@@ -79,3 +79,13 @@ scripts/generate-seed.ts  regenerates seed.sql from src/data (npm run seed:sql)
 ## Health & safety notes
 
 BMI is shown only as a general screening number with a disclaimer and is never used to set workout difficulty. Limitations filter exercises out; the app does not diagnose conditions or prescribe rehabilitation. Calorie, macro and calories-burned figures are labelled as estimates.
+
+## Deploying as a website
+
+FITTRACK is a static single-page app — `npm run build` produces `dist/`, which any static host can serve. Routes like `/plan` must fall back to `index.html`; the included configs handle this.
+
+- **Vercel:** import the GitHub repo at vercel.com/new — `vercel.json` sets the build and SPA rewrites. Click Deploy.
+- **Netlify:** "Add new site → Import from Git" — `netlify.toml` sets the build and redirects.
+- **Supabase (optional):** add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as environment variables in the host's project settings, redeploy, and add your live URL (plus `/reset-password`) to Supabase → Authentication → URL Configuration.
+
+Without the Supabase variables the live site runs in local mode: each visitor's data stays in their own browser.
