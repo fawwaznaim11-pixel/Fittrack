@@ -5,9 +5,9 @@
 :root,
 [data-theme='dark'] {
   --bg: 10 11 13;
-  --surface: 20 22 25;
-  --surface2: 28 31 35;
-  --line: 44 48 54;
+  --surface: 18 19 22;
+  --surface2: 26 28 32;
+  --line: 38 41 46;
   --fg: 245 246 247;
   --muted: 148 154 163;
   --lime: 198 244 50;
@@ -36,7 +36,7 @@
 @layer base {
   html { -webkit-tap-highlight-color: transparent; }
   body { @apply bg-bg font-sans text-fg antialiased; }
-  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  h1, h2, h3, h4 { @apply tracking-tight; }
   ::selection { background: rgb(var(--lime) / 0.35); }
   :focus-visible { outline: 2px solid rgb(var(--lime)); outline-offset: 2px; border-radius: 6px; }
   input[type='number']::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
@@ -46,16 +46,16 @@
 }
 
 @layer components {
-  .card { @apply rounded-2xl border border-line/70 bg-surface p-5; }
+  .card { @apply rounded-2xl border border-line/60 bg-surface p-5; }
   .input {
     @apply w-full rounded-xl border border-line bg-surface2 px-3.5 py-2.5 text-sm text-fg placeholder:text-muted/70
-      transition focus:border-lime/70 focus:outline-none focus:ring-2 focus:ring-lime/20 disabled:opacity-60;
+      transition focus:border-fg/40 focus:outline-none disabled:opacity-60;
   }
-  .label { @apply mb-1.5 block text-xs font-medium uppercase tracking-wider text-muted; }
+  .label { @apply mb-1.5 block text-xs font-medium text-muted; }
   .chip { @apply inline-flex items-center gap-1 rounded-full border border-line bg-surface2 px-2.5 py-1 text-xs font-medium text-muted; }
   .scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
   .scrollbar-thin::-webkit-scrollbar-thumb { background: rgb(var(--line)); border-radius: 9999px; }
-  .glow { box-shadow: 0 0 0 1px rgb(var(--lime) / .25), 0 10px 40px -10px rgb(var(--lime) / .35); }
+  .glow { box-shadow: none; }
 }
 
 .recharts-tooltip-wrapper { outline: none; }

@@ -1,5 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import { Apple, BookOpen, ChevronLeft, ChevronRight, Droplets, GlassWater, Info, Minus, Plus, Settings2, Trash2, Utensils } from 'lucide-react';
+import { ChevronLeft, ChevronRight, GlassWater, Info, Minus, Plus, Settings2, Trash2, Utensils } from 'lucide-react';
 import type { FoodEntry, Goal, Meal, NutritionTargets } from '../types';
 import { useData } from '../store/data';
 import { useToast } from '../store/toast';
@@ -111,13 +111,13 @@ export default function NutritionPage() {
             </div>
           </Ring>
           <div className="text-center sm:text-left lg:text-center xl:text-left">
-            <div className="text-xs uppercase tracking-wider text-muted">Remaining</div>
+            <div className="text-xs text-muted">Remaining</div>
             <div className={cx('font-display text-2xl font-bold', sum.calories > targets.calories && 'text-warn')}>{Math.round(targets.calories - sum.calories)} kcal</div>
-            <Badge tone={targets.custom ? 'info' : 'lime'}>{targets.custom ? 'Custom target' : `Estimated for: ${GOAL_LABEL[p.goal]}`}</Badge>
+            <Badge>{targets.custom ? 'Custom target' : `Estimated for: ${GOAL_LABEL[p.goal]}`}</Badge>
           </div>
         </Card>
         <Card>
-          <CardHeader icon={<Utensils className="h-4 w-4" />} title="Macronutrients" />
+          <CardHeader title="Macronutrients" />
           <div className="space-y-4">
             {macros.map((m) => (
               <div key={m.key}>
@@ -133,7 +133,7 @@ export default function NutritionPage() {
           </div>
         </Card>
         <Card>
-          <CardHeader icon={<Droplets className="h-4 w-4" />} title="Water" subtitle={`${(water / 1000).toFixed(2)} L of ${(targets.waterMl / 1000).toFixed(1)} L`} />
+          <CardHeader title="Water" subtitle={`${(water / 1000).toFixed(2)} L of ${(targets.waterMl / 1000).toFixed(1)} L`} />
           <div className="mb-4 flex flex-wrap gap-1.5" aria-hidden="true">
             {Array.from({ length: Math.ceil(targets.waterMl / 250) }, (_, i) => (
               <GlassWater key={i} className={cx('h-6 w-6 transition', i < Math.floor(water / 250) ? 'text-info' : 'text-line')} />
@@ -154,9 +154,9 @@ export default function NutritionPage() {
         </Card>
       </div>
 
-      <div className="mb-6 grid gap-4 lg:grid-cols-[400px_1fr]">
+      <div className="mb-6 grid grid-cols-1 gap-4 [&>*]:min-w-0 lg:grid-cols-[400px_1fr]">
         <Card>
-          <CardHeader icon={<Plus className="h-4 w-4" />} title="Log food" />
+          <CardHeader title="Log food" />
           <form onSubmit={addFood} className="space-y-3" noValidate>
             <div className="grid grid-cols-2 gap-3">
               <Select label="Meal" value={form.meal} onChange={(e) => setForm({ ...form, meal: e.target.value as Meal })}>
@@ -186,7 +186,7 @@ export default function NutritionPage() {
                 {recent.map((f) => (
                   <button
                     key={f.id}
-                    className="chip transition hover:border-lime/50 hover:text-fg"
+                    className="chip transition hover:text-fg"
                     onClick={() => {
                       update((d) => ({ ...d, foods: [...d.foods, { ...f, id: uid(), date, meal: form.meal }] }));
                       toast(`${f.name} added`);
@@ -201,7 +201,7 @@ export default function NutritionPage() {
         </Card>
 
         <Card>
-          <CardHeader icon={<Apple className="h-4 w-4" />} title="Food diary" subtitle={`${foods.length} item${foods.length === 1 ? '' : 's'}`} />
+          <CardHeader title="Food diary" subtitle={`${foods.length} item${foods.length === 1 ? '' : 's'}`} />
           {foods.length ? (
             <div className="space-y-4">
               {MEALS.map((m) => {
@@ -209,7 +209,7 @@ export default function NutritionPage() {
                 if (!items.length) return null;
                 return (
                   <div key={m.id}>
-                    <div className="mb-1.5 flex justify-between text-xs font-semibold uppercase tracking-wider text-muted">
+                    <div className="mb-1.5 flex justify-between text-xs font-semibold text-muted">
                       <span>{m.label}</span>
                       <span>{items.reduce((a, f) => a + f.calories, 0)} kcal</span>
                     </div>
@@ -239,15 +239,15 @@ export default function NutritionPage() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
-          <CardHeader icon={<Apple className="h-4 w-4" />} title="Calories, last 7 days" />
+          <CardHeader title="Calories, last 7 days" />
           <BarSeries data={week} x="label" y="calories" name="Calories" unit="kcal" highlightLast emptyText="Log food to see your weekly intake" />
         </Card>
         <Card>
-          <CardHeader icon={<BookOpen className="h-4 w-4" />} title="Nutrition basics" />
+          <CardHeader title="Nutrition basics" />
           <ul className="space-y-2 text-sm text-muted">
             {EDU.map((t) => (
               <li key={t} className="flex gap-2">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-lime" />
+                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-muted" />
                 {t}
               </li>
             ))}

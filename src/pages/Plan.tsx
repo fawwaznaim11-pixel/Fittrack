@@ -131,10 +131,10 @@ export default function PlanPage() {
         }
       />
 
-      <div className="mb-6 grid gap-4 lg:grid-cols-[1fr_320px]">
+      <div className="mb-6 grid grid-cols-1 gap-4 [&>*]:min-w-0 lg:grid-cols-[1fr_320px]">
         <Card>
           <div className="flex gap-3">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-lime" />
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-muted" />
             <div className="space-y-1 text-sm">
               <p className="font-semibold">Why this plan?</p>
               <p className="text-muted">{plan.rationale}</p>
@@ -148,10 +148,11 @@ export default function PlanPage() {
                 <a
                   key={w}
                   href={day ? `#day-${day.id}` : undefined}
-                  className={cx('rounded-xl border px-1 py-2.5 text-center transition', day ? 'border-lime/40 bg-lime/10 hover:bg-lime/20' : 'border-line bg-surface2/50', isToday && 'ring-2 ring-lime')}
+                  className={cx('rounded-xl border px-1 py-2.5 text-center transition', day ? 'border-line bg-surface2 hover:border-muted/50' : 'border-transparent', isToday && 'ring-1 ring-lime/70')}
                 >
-                  <div className="text-[11px] font-semibold uppercase text-muted">{w}</div>
-                  <div className={cx('mt-1 truncate text-[11px] font-semibold', day ? 'text-lime' : 'text-muted')}>{day ? day.title.replace(' Day', '').replace('Body ', '') : 'Rest'}</div>
+                  <div className="text-[11px] font-medium text-muted">{w}</div>
+                  <div className={cx('mt-1 hidden truncate text-[11px] font-medium sm:block', day ? 'text-fg' : 'text-muted')}>{day ? day.title.replace(' Day', '').replace('Body ', '') : 'Rest'}</div>
+                  <div className={cx('mx-auto mt-1.5 h-1.5 w-1.5 rounded-full sm:hidden', day ? 'bg-fg/80' : 'bg-line')} aria-label={day ? day.title : 'Rest'} />
                 </a>
               );
             })}
@@ -213,7 +214,7 @@ export default function PlanPage() {
           />
         ))}
         {freeWeekdays.length > 0 && (
-          <button onClick={() => setAddDayOpen(true)} className="flex w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-line py-5 text-sm font-semibold text-muted transition hover:border-lime/50 hover:text-lime">
+          <button onClick={() => setAddDayOpen(true)} className="flex w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-line/70 py-5 text-sm font-medium text-muted transition hover:border-lime/50 hover:text-lime">
             <Plus className="h-4 w-4" /> Add a training day
           </button>
         )}
@@ -278,11 +279,11 @@ function DayCard(props: {
   const isToday = day.weekday === weekdayIndex();
 
   return (
-    <Card id={`day-${day.id}`} className={cx('scroll-mt-24 p-0', isToday && 'glow')}>
+    <Card id={`day-${day.id}`} className={cx('scroll-mt-24 p-0', isToday && 'border-muted/40')}>
       <div className="flex flex-wrap items-center gap-3 p-5">
         <button onClick={() => setOpen((o) => !o)} className="flex min-w-0 flex-1 items-center gap-4 text-left" aria-expanded={open}>
-          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-surface2 text-center">
-            <span className="text-[10px] font-bold uppercase text-muted">{WEEKDAYS_SHORT[day.weekday]}</span>
+          <div className="grid w-9 shrink-0 text-center">
+            <span className="text-xs font-medium text-muted">{WEEKDAYS_SHORT[day.weekday]}</span>
           </div>
           <div className="min-w-0">
             {editTitle ? null : (
@@ -311,7 +312,7 @@ function DayCard(props: {
             </Button>
           </form>
         )}
-        <Button onClick={props.onStart} size="md">
+        <Button onClick={props.onStart} size="md" variant={isToday ? 'primary' : 'secondary'}>
           <Play className="h-4 w-4 fill-current" /> Start
         </Button>
       </div>
@@ -386,7 +387,7 @@ function DayCard(props: {
                     <div className="flex items-start gap-3">
                       <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-surface2 text-xs font-bold text-muted">{i + 1}</span>
                       <div className="min-w-0 flex-1">
-                        <button onClick={() => props.onShow(ex)} className="text-left font-semibold hover:text-lime">
+                        <button onClick={() => props.onShow(ex)} className="text-left font-medium hover:underline">
                           {ex.name}
                         </button>
                         <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-muted">

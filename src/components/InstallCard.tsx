@@ -1,4 +1,4 @@
-import { CheckCircle2, Share, Smartphone, SquarePlus } from 'lucide-react';
+import { CheckCircle2, Share, SquarePlus } from 'lucide-react';
 import { Button, Card, CardHeader } from './ui';
 import { isIOS, useInstallPrompt } from '../lib/install';
 import { useToast } from '../store/toast';
@@ -9,7 +9,7 @@ export default function InstallCard() {
 
   return (
     <Card>
-      <CardHeader icon={<Smartphone className="h-4 w-4" />} title="Install app" subtitle={installed ? 'Running as an installed app' : 'Add FITTRACK to your home screen'} />
+      <CardHeader title="Install app" subtitle={installed ? 'Running as an installed app' : 'Add FITTRACK to your home screen'} />
       {installed ? (
         <p className="flex items-center gap-2 text-sm text-muted">
           <CheckCircle2 className="h-4 w-4 text-lime" /> Installed. It opens full-screen and works offline.

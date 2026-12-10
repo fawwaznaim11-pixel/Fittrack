@@ -43,7 +43,7 @@ export function SessionDetail({ session, onClose }: { session: WorkoutSession | 
           ['Volume', `${fmtNum(t.volume)} kg`],
         ].map(([k, v]) => (
           <div key={k as string} className="rounded-xl bg-surface2/60 p-3">
-            <div className="text-[11px] uppercase tracking-wider text-muted">{k}</div>
+            <div className="text-[11px] text-muted">{k}</div>
             <div className="font-display text-lg font-bold">{v}</div>
           </div>
         ))}
@@ -102,7 +102,7 @@ export default function WorkoutHistory({ limit }: { limit?: number }) {
           return (
             <li key={s.id}>
               <button onClick={() => setOpen(s)} className="flex w-full items-center gap-3 rounded-xl bg-surface2/50 px-4 py-3 text-left transition hover:bg-surface2">
-                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-lime/10 text-lime">
+                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-surface2 text-muted">
                   <Dumbbell className="h-4 w-4" />
                 </div>
                 <div className="min-w-0 flex-1">

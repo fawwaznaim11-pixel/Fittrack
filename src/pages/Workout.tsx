@@ -11,7 +11,6 @@ import {
   Flag,
   Flame,
   Info,
-  Medal,
   Minus,
   Pause,
   Play,
@@ -173,7 +172,7 @@ function RestTimerPanel({ timer, defaultSec }: { timer: RestTimer; defaultSec: n
           <Timer className={cx('h-5 w-5', active ? 'text-lime' : 'text-muted')} />
         </div>
         <div className="min-w-0 flex-1">
-          <div className="text-xs font-medium uppercase tracking-wider text-muted">{timer.done ? 'Rest complete — go!' : active ? (timer.paused ? 'Paused' : 'Resting') : 'Rest timer'}</div>
+          <div className="text-xs text-muted">{timer.done ? 'Rest complete — go!' : active ? (timer.paused ? 'Paused' : 'Resting') : 'Rest timer'}</div>
           <div className="font-display text-3xl font-bold tabular-nums">{fmtClock(active ? timer.remaining / 1000 : defaultSec)}</div>
         </div>
       </div>
@@ -258,7 +257,7 @@ function Chooser({ onStart }: { onStart: (d: PlanDay | null) => void }) {
   return (
     <div>
       <PageHeader title="Start Workout" subtitle="Pick a session from your plan or start a quick workout." />
-      <div className="grid gap-4 lg:grid-cols-[1fr_380px]">
+      <div className="grid grid-cols-1 gap-4 [&>*]:min-w-0 lg:grid-cols-[1fr_380px]">
         <div className="space-y-3">
           {!data.plan && <EmptyState icon={<Dumbbell className="h-5 w-5" />} title="No plan yet" description="Generate a plan to get structured sessions, or start an empty workout." action={<Link to="/plan" className="font-semibold text-lime">Go to plan →</Link>} />}
           {days.map((d) => (
@@ -278,12 +277,12 @@ function Chooser({ onStart }: { onStart: (d: PlanDay | null) => void }) {
               </Button>
             </Card>
           ))}
-          <button onClick={() => onStart(null)} className="flex w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-line py-5 text-sm font-semibold text-muted transition hover:border-lime/50 hover:text-lime">
+          <button onClick={() => onStart(null)} className="flex w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-line/70 py-5 text-sm font-medium text-muted transition hover:border-lime/50 hover:text-lime">
             <Zap className="h-4 w-4" /> Start an empty workout
           </button>
         </div>
         <Card>
-          <CardHeader icon={<Clock className="h-4 w-4" />} title="Workout history" />
+          <CardHeader title="Workout history" />
           <WorkoutHistory limit={6} />
         </Card>
       </div>
@@ -390,7 +389,7 @@ function ActiveWorkout({ onFinished }: { onFinished: (id: string) => void }) {
           <div className="min-w-0 flex-1">
             <h1 className="truncate text-xl font-bold">{s.title}</h1>
             <p className="flex flex-wrap items-center gap-x-3 whitespace-nowrap text-xs text-muted">
-              <span className="flex items-center gap-1 font-semibold tabular-nums text-lime">
+              <span className="flex items-center gap-1 font-medium tabular-nums text-fg">
                 <Clock className="h-3.5 w-3.5" /> {fmtDuration(elapsed)}
               </span>
               <span>
@@ -420,7 +419,7 @@ function ActiveWorkout({ onFinished }: { onFinished: (id: string) => void }) {
         </div>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[260px_1fr_320px]">
+      <div className="grid grid-cols-1 gap-5 [&>*]:min-w-0 lg:grid-cols-[260px_1fr_320px]">
         {/* Exercise list */}
         <div className="order-2 space-y-2 lg:order-1">
           <div className="label">Exercises</div>
@@ -431,7 +430,7 @@ function ActiveWorkout({ onFinished }: { onFinished: (id: string) => void }) {
               <button
                 key={e.id}
                 onClick={() => setIdx(i)}
-                className={cx('flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left text-sm transition', i === idx ? 'border-lime bg-lime/10' : 'border-line/60 bg-surface hover:border-muted/40')}
+                className={cx('flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left text-sm transition', i === idx ? 'border-muted/50 bg-surface2' : 'border-line/60 bg-surface hover:border-muted/40')}
               >
                 <span className={cx('grid h-6 w-6 shrink-0 place-items-center rounded-full text-[11px] font-bold', complete ? 'bg-lime text-onlime' : e.skipped ? 'bg-surface2 text-muted' : 'bg-surface2 text-fg')}>
                   {complete ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : e.skipped ? <SkipForward className="h-3 w-3" /> : i + 1}
@@ -462,10 +461,10 @@ function ActiveWorkout({ onFinished }: { onFinished: (id: string) => void }) {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-lime">
+                      <p className="text-xs text-muted">
                         Exercise {idx + 1} of {s.exercises.length}
                       </p>
-                      <button onClick={() => setDetail(ex)} className="text-left text-2xl font-bold hover:text-lime">
+                      <button onClick={() => setDetail(ex)} className="text-left text-xl font-semibold hover:underline">
                         {ex.name}
                       </button>
                     </div>
@@ -501,7 +500,7 @@ function ActiveWorkout({ onFinished }: { onFinished: (id: string) => void }) {
 
               {/* Sets table */}
               <div className="px-5">
-                <div className="grid grid-cols-[32px_1fr_1fr_1fr_44px] gap-2 px-1 pb-2 text-[11px] font-semibold uppercase tracking-wider text-muted">
+                <div className="grid grid-cols-[32px_1fr_1fr_1fr_44px] gap-2 px-1 pb-2 text-[11px] font-semibold text-muted">
                   <span>Set</span>
                   <span>Previous</span>
                   <span>kg</span>
@@ -559,7 +558,7 @@ function ActiveWorkout({ onFinished }: { onFinished: (id: string) => void }) {
                   <Info className="h-4 w-4" /> {showHow ? 'Hide' : 'Show'} instructions
                 </button>
                 {showHow && (
-                  <ol className="mt-3 list-inside list-decimal space-y-1 text-sm text-fg/90 marker:text-lime">
+                  <ol className="mt-3 list-inside list-decimal space-y-1 text-sm text-fg/90 marker:text-muted">
                     {ex.instructions.map((x) => (
                       <li key={x}>{x}</li>
                     ))}
@@ -695,7 +694,7 @@ function Summary({ session, onDone }: { session: WorkoutSession; onDone: () => v
   ];
   return (
     <div className="mx-auto max-w-3xl">
-      <div className="relative mb-6 overflow-hidden rounded-3xl border border-lime/30 bg-gradient-to-br from-lime/15 to-surface p-8 text-center">
+      <div className="relative mb-6 overflow-hidden rounded-2xl border border-line/60 bg-surface p-8 text-center">
         <Trophy className="mx-auto mb-3 h-12 w-12 text-lime" />
         <h1 className="text-3xl font-bold">Workout complete!</h1>
         <p className="mt-1 text-muted">{session.title} — great work.</p>
@@ -703,7 +702,7 @@ function Summary({ session, onDone }: { session: WorkoutSession; onDone: () => v
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {stats.map((x) => (
           <div key={x.label} className="card p-4">
-            <div className="flex items-center justify-between text-xs uppercase tracking-wider text-muted">
+            <div className="flex items-center justify-between text-xs text-muted">
               {x.label} <span className="text-lime">{x.icon}</span>
             </div>
             <div className="mt-1 font-display text-2xl font-bold">{x.value}</div>
@@ -713,13 +712,13 @@ function Summary({ session, onDone }: { session: WorkoutSession; onDone: () => v
       <p className="mt-2 text-xs text-muted">*Calories are a rough MET-based estimate, not a precise measurement.</p>
 
       <Card className="mt-5">
-        <CardHeader icon={<Medal className="h-4 w-4" />} title="Personal records" subtitle={prs.length ? `${prs.length} new record${prs.length > 1 ? 's' : ''}` : 'No new records this time'} />
+        <CardHeader title="Personal records" subtitle={prs.length ? `${prs.length} new record${prs.length > 1 ? 's' : ''}` : 'No new records this time'} />
         {prs.length ? (
           <ul className="space-y-2">
             {prs.map((p) => {
               const ex = getExercise(p.exerciseId, custom);
               return (
-                <li key={p.exerciseId} className="flex items-center gap-3 rounded-xl bg-lime/10 px-3 py-2.5">
+                <li key={p.exerciseId} className="flex items-center gap-3 rounded-xl bg-surface2 px-3 py-2.5">
                   <Trophy className="h-4 w-4 text-lime" />
                   <span className="flex-1 font-semibold">{ex?.name}</span>
                   <span className="text-sm">

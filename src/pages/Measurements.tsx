@@ -101,8 +101,8 @@ export default function MeasurementsPage() {
           const p = previous(f);
           const diff = l && p ? round1(l[f]! - p[f]!) : null;
           return (
-            <button key={f} onClick={() => setField(f)} className={cx('card p-4 text-left transition hover:border-lime/40', field === f && 'border-lime/70')} aria-pressed={field === f}>
-              <div className="text-xs font-medium uppercase tracking-wider text-muted">{LABEL[f]}</div>
+            <button key={f} onClick={() => setField(f)} className={cx('card p-4 text-left transition hover:border-muted/40', field === f && 'border-muted/70 bg-surface2')} aria-pressed={field === f}>
+              <div className="text-xs text-muted">{LABEL[f]}</div>
               <div className="mt-1 font-display text-xl font-bold">{l ? `${l[f]} ${unit(f)}` : '—'}</div>
               <div className="text-xs text-muted">{diff != null ? `${diff > 0 ? '+' : ''}${diff} since last` : l ? fmtDate(l.date) : 'No data'}</div>
             </button>
@@ -110,15 +110,15 @@ export default function MeasurementsPage() {
         })}
       </div>
 
-      <div className="mb-6 grid gap-4 lg:grid-cols-[1fr_400px]">
+      <div className="mb-6 grid grid-cols-1 gap-4 [&>*]:min-w-0 lg:grid-cols-[1fr_400px]">
         <Card>
-          <CardHeader icon={<Ruler className="h-4 w-4" />} title={`${LABEL[field]} over time`} action={<Select value={field} onChange={(e) => setField(e.target.value as MeasurementField)} aria-label="Measurement">{MEASUREMENT_FIELDS.map((f) => <option key={f} value={f}>{LABEL[f]}</option>)}</Select>} />
+          <CardHeader title={`${LABEL[field]} over time`} action={<Select value={field} onChange={(e) => setField(e.target.value as MeasurementField)} aria-label="Measurement">{MEASUREMENT_FIELDS.map((f) => <option key={f} value={f}>{LABEL[f]}</option>)}</Select>} />
           <TrendChart data={chart} x="date" y="value" name={LABEL[field]} unit={unit(field)} domainPad={2} emptyText={`No ${LABEL[field].toLowerCase()} measurements yet`} />
         </Card>
 
         <div ref={formRef} className="scroll-mt-24">
           <Card>
-            <CardHeader icon={<Pencil className="h-4 w-4" />} title={draft.id ? 'Edit measurements' : 'Record measurements'} subtitle="Leave any field blank to skip it" action={draft.id && <Button size="sm" variant="ghost" onClick={() => setDraft(blank())}><X className="h-3.5 w-3.5" /> Cancel</Button>} />
+            <CardHeader title={draft.id ? 'Edit measurements' : 'Record measurements'} subtitle="Leave any field blank to skip it" action={draft.id && <Button size="sm" variant="ghost" onClick={() => setDraft(blank())}><X className="h-3.5 w-3.5" /> Cancel</Button>} />
             <form onSubmit={submit} className="space-y-3" noValidate>
               <Input label="Date" type="date" max={toISODate()} value={draft.date} onChange={(e) => setDraft({ ...draft, date: e.target.value })} error={errors.date} />
               <div className="grid grid-cols-2 gap-3">
@@ -146,12 +146,12 @@ export default function MeasurementsPage() {
       </div>
 
       <Card className="mb-6">
-        <CardHeader icon={<Ruler className="h-4 w-4" />} title="Measurement history" />
+        <CardHeader title="Measurement history" />
         {sorted.length ? (
           <div className="scrollbar-thin overflow-x-auto">
             <table className="w-full min-w-[760px] text-sm">
               <thead>
-                <tr className="text-left text-[11px] uppercase tracking-wider text-muted">
+                <tr className="text-left text-[11px] text-muted">
                   <th className="pb-2 font-semibold">Date</th>
                   {MEASUREMENT_FIELDS.map((f) => (
                     <th key={f} className="pb-2 font-semibold">
@@ -268,9 +268,9 @@ function ProgressPhotos() {
 
   return (
     <Card>
-      <CardHeader icon={<Camera className="h-4 w-4" />} title="Progress photos" subtitle="Optional" />
+      <CardHeader title="Progress photos" subtitle="Optional" />
       <p className="mb-4 flex items-center gap-2 text-xs text-muted">
-        <Lock className="h-3.5 w-3.5 text-lime" />
+        <Lock className="h-3.5 w-3.5" />
         Photos are private: stored only in this browser (local mode) or in a private storage bucket only your account can read (cloud mode).
       </p>
       <div className="mb-5 grid gap-2 sm:grid-cols-[160px_1fr_auto]">

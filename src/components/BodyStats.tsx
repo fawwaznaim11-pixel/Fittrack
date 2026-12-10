@@ -24,7 +24,7 @@ export default function BodyStats({ profile, weights = [] }: { profile: Profile;
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {tiles.map((t) => (
           <div key={t.label} className="rounded-xl bg-surface2/70 p-3.5">
-            <div className="text-xs font-medium uppercase tracking-wider text-muted">{t.label}</div>
+            <div className="text-xs text-muted">{t.label}</div>
             <div className="mt-1 font-display text-xl font-bold">{t.value}</div>
             <div className="mt-1">{t.extra}</div>
           </div>

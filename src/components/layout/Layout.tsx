@@ -14,7 +14,6 @@ import {
   Play,
   Ruler,
   Settings,
-  Timer,
   X,
 } from 'lucide-react';
 import { useData } from '../../store/data';
@@ -36,14 +35,10 @@ export const NAV = [
 export function Logo({ compact }: { compact?: boolean }) {
   return (
     <div className="flex items-center gap-2.5">
-      <div className="grid h-9 w-9 place-items-center rounded-xl bg-lime text-onlime shadow-[0_0_24px_-4px_rgb(var(--lime)/.6)]">
-        <Dumbbell className="h-5 w-5" strokeWidth={2.5} />
+      <div className="grid h-7 w-7 place-items-center rounded-lg bg-lime text-onlime">
+        <Dumbbell className="h-4 w-4" strokeWidth={2.5} />
       </div>
-      {!compact && (
-        <span className="font-display text-xl font-bold tracking-tight">
-          FIT<span className="text-lime">TRACK</span>
-        </span>
-      )}
+      {!compact && <span className="text-[15px] font-semibold tracking-tight">FITTRACK</span>}
     </div>
   );
 }
@@ -59,10 +54,10 @@ function ActiveWorkoutPill() {
   }, [active]);
   if (!active) return null;
   return (
-    <button onClick={() => navigate('/workout')} className="glow flex w-full items-center gap-3 rounded-xl bg-lime/10 px-3 py-2.5 text-left">
-      <Timer className="h-4 w-4 animate-pulse text-lime" />
+    <button onClick={() => navigate('/workout')} className="flex w-full items-center gap-3 rounded-xl border border-line/60 px-3 py-2.5 text-left hover:bg-surface2">
+      <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-lime" aria-hidden />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-xs font-semibold text-lime">Workout in progress</span>
+        <span className="block truncate text-xs font-medium">Workout in progress</span>
         <span className="block text-xs text-muted">{fmtDuration(Date.now() - new Date(active.startedAt).getTime())}</span>
       </span>
     </button>
@@ -84,7 +79,7 @@ function SyncStatus() {
 
 function NavItems({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <nav className="flex flex-col gap-1" aria-label="Main">
+    <nav className="flex flex-col gap-0.5" aria-label="Main">
       {NAV.map(({ to, label, icon: Icon }) => (
         <NavLink
           key={to}
@@ -93,13 +88,17 @@ function NavItems({ onNavigate }: { onNavigate?: () => void }) {
           onClick={onNavigate}
           className={({ isActive }) =>
             cx(
-              'group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition',
-              isActive ? 'bg-lime text-onlime' : 'text-muted hover:bg-surface2 hover:text-fg',
+              'group flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition',
+              isActive ? 'bg-surface2 font-medium text-fg' : 'text-muted hover:text-fg',
             )
           }
         >
-          <Icon className="h-[18px] w-[18px]" />
-          {label}
+          {({ isActive }) => (
+            <>
+              <Icon className={cx('h-4 w-4', isActive && 'text-lime')} />
+              {label}
+            </>
+          )}
         </NavLink>
       ))}
     </nav>
@@ -117,7 +116,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen">
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-line/70 bg-surface/80 px-4 py-6 backdrop-blur lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-line/50 bg-bg px-4 py-6 lg:flex">
         <div className="mb-8 px-2">
           <Logo />
         </div>
@@ -129,9 +128,9 @@ export default function Layout({ children }: { children: ReactNode }) {
       </aside>
 
       {/* Mobile top bar */}
-      <header className="sticky top-0 z-40 flex items-center justify-between border-b border-line/70 bg-bg/85 px-4 py-3 backdrop-blur lg:hidden">
+      <header className="sticky top-0 z-40 flex items-center justify-between bg-bg/90 px-4 py-3 backdrop-blur lg:hidden">
         <Logo />
-        <button onClick={() => setOpen(true)} aria-label="Open navigation menu" aria-expanded={open} className="grid h-10 w-10 place-items-center rounded-xl bg-surface2">
+        <button onClick={() => setOpen(true)} aria-label="Open navigation menu" aria-expanded={open} className="grid h-10 w-10 place-items-center rounded-xl text-muted hover:text-fg">
           <Menu className="h-5 w-5" />
         </button>
       </header>
@@ -143,7 +142,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           <div className="absolute inset-y-0 right-0 flex w-[82%] max-w-xs animate-pop flex-col bg-surface px-4 py-5">
             <div className="mb-6 flex items-center justify-between px-2">
               <Logo />
-              <button onClick={() => setOpen(false)} aria-label="Close navigation menu" className="grid h-10 w-10 place-items-center rounded-xl bg-surface2">
+              <button onClick={() => setOpen(false)} aria-label="Close navigation menu" className="grid h-10 w-10 place-items-center rounded-xl text-muted hover:text-fg">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -156,17 +155,17 @@ export default function Layout({ children }: { children: ReactNode }) {
         </div>
       )}
 
-      <main className="px-4 pb-28 pt-5 sm:px-6 lg:ml-64 lg:px-10 lg:pb-12 lg:pt-8">
-        <div className="mx-auto max-w-7xl">{children}</div>
+      <main className="px-4 pb-28 pt-4 sm:px-6 lg:ml-60 lg:px-12 lg:pb-16 lg:pt-10">
+        <div className="mx-auto max-w-6xl">{children}</div>
       </main>
 
       {/* Mobile bottom bar */}
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line/70 bg-surface/95 px-2 pb-[max(env(safe-area-inset-bottom),6px)] pt-1.5 backdrop-blur lg:hidden" aria-label="Quick">
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line/50 bg-bg/95 px-2 pb-[max(env(safe-area-inset-bottom),6px)] pt-1.5 backdrop-blur lg:hidden" aria-label="Quick">
         {[NAV[0], NAV[1], NAV[2], NAV[5], NAV[7]].map(({ to, label, icon: Icon }) => (
-          <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => cx('flex flex-col items-center gap-0.5 rounded-lg py-1.5 text-[10px] font-medium', isActive ? 'text-lime' : 'text-muted')}>
+          <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => cx('flex flex-col items-center gap-0.5 rounded-lg py-1.5 text-[10px] font-medium', isActive ? 'text-fg' : 'text-muted')}>
             {to === '/workout' ? (
-              <span className="-mt-5 grid h-12 w-12 place-items-center rounded-2xl bg-lime text-onlime shadow-lg">
-                <Icon className="h-5 w-5 fill-current" />
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-lime text-onlime">
+                <Icon className="h-4 w-4 fill-current" />
               </span>
             ) : (
               <Icon className="h-5 w-5" />

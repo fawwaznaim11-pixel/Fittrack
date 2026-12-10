@@ -28,7 +28,7 @@ export function EquipmentPicker({ value, onChange, showNotes = false }: { value:
               key={p.id}
               type="button"
               onClick={() => onChange(p.items.map(([id, quantity]) => ({ id, quantity, notes: '' })))}
-              className="rounded-xl border border-line bg-surface2 px-3 py-2 text-left text-xs transition hover:border-lime/60"
+              className="rounded-xl border border-line bg-surface2 px-3 py-2 text-left text-xs transition hover:border-muted/50"
             >
               <span className="block font-semibold text-fg">{p.label}</span>
               <span className="text-muted">{p.description}</span>
@@ -38,13 +38,13 @@ export function EquipmentPicker({ value, onChange, showNotes = false }: { value:
       </div>
       {CATEGORIES.map((cat) => (
         <div key={cat}>
-          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted">{cat}</h4>
+          <h4 className="mb-2 text-xs font-semibold text-muted">{cat}</h4>
           <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
             {EQUIPMENT.filter((e) => e.category === cat).map((e) => {
               const owned = e.id === 'none' ? true : !!get(e.id);
               const item = get(e.id);
               return (
-                <div key={e.id} className={cx('rounded-xl border p-3 transition', owned ? 'border-lime/70 bg-lime/[.07]' : 'border-line bg-surface2/50')}>
+                <div key={e.id} className={cx('rounded-xl border p-3 transition', owned ? 'border-muted/50 bg-surface2' : 'border-line/60')}>
                   <button type="button" onClick={() => toggle(e.id)} aria-pressed={owned} className="flex w-full items-start gap-3 text-left" disabled={e.id === 'none'}>
                     <span className={cx('mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border', owned ? 'border-lime bg-lime text-onlime' : 'border-line')}>{owned && <Check className="h-3.5 w-3.5" strokeWidth={3} />}</span>
                     <span className="min-w-0">

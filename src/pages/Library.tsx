@@ -110,7 +110,7 @@ export default function LibraryPage() {
           </Select>
           {activeFilters > 0 && (
             <button
-              className="text-left text-xs font-semibold text-muted hover:text-lime sm:col-span-3"
+              className="text-left text-xs text-muted hover:text-fg sm:col-span-3"
               onClick={() => {
                 setEquip('all');
                 setDifficulty('all');
@@ -130,7 +130,7 @@ export default function LibraryPage() {
             key={m}
             onClick={() => setMuscle(m)}
             aria-pressed={muscle === m}
-            className={cx('shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition', muscle === m ? 'border-lime bg-lime text-onlime' : 'border-line bg-surface text-muted hover:text-fg')}
+            className={cx('shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition', muscle === m ? 'border-fg bg-fg text-bg' : 'border-line bg-surface text-muted hover:text-fg')}
           >
             {m === 'all' ? 'All' : MUSCLE_LABEL[m]} <span className="opacity-60">{m === 'all' ? all.length : counts[m]}</span>
           </button>
@@ -151,14 +151,14 @@ export default function LibraryPage() {
                 tabIndex={0}
                 onClick={() => setDetail(e)}
                 onKeyDown={(ev) => (ev.key === 'Enter' || ev.key === ' ') && (ev.preventDefault(), setDetail(e))}
-                className="card group flex cursor-pointer gap-4 p-4 transition hover:border-lime/40"
+                className="card group flex cursor-pointer gap-4 p-3 transition hover:border-muted/40"
               >
                 <div className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-surface2">
                   <ExerciseThumb exercise={e} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-1">
-                    <h3 className="font-semibold leading-snug group-hover:text-lime">{e.name}</h3>
+                    <h3 className="font-medium leading-snug">{e.name}</h3>
                     <FavouriteButton id={e.id} className="-mr-1 -mt-1 shrink-0" />
                   </div>
                   <p className="text-xs text-muted">{MUSCLE_LABEL[e.muscle]}</p>

@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, BatteryCharging, CalendarDays, Clock, Dumbbell, Flame, Lightbulb, Medal, Play, Target, TrendingUp, Trophy, Weight } from 'lucide-react';
+import { Clock, Dumbbell, Play, Trophy } from 'lucide-react';
 import { useData } from '../store/data';
-import { Badge, Button, Card, CardHeader, EmptyState, Ring, StatCard } from '../components/ui';
+import { Badge, Button, Card, CardHeader, EmptyState, ProgressBar } from '../components/ui';
 import { BarSeries, TrendChart } from '../components/Charts';
 import WeightLogger from '../components/WeightLogger';
 import BodyStats from '../components/BodyStats';
@@ -50,51 +50,49 @@ export default function Dashboard() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <section className="relative overflow-hidden rounded-3xl border border-line/70 bg-gradient-to-br from-surface to-surface2 p-6 sm:p-8">
-        <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-lime/15 blur-3xl" />
-        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="text-sm text-muted">{fmtDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p>
-            <h1 className="mt-1 text-3xl font-bold sm:text-4xl">
-              {greeting()}, <span className="text-lime">{p.name}</span>
-            </h1>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <Badge tone="lime">
-                <Target className="h-3 w-3" /> {GOAL_LABEL[p.goal]}
-              </Badge>
-              <Badge className="capitalize">{p.experience}</Badge>
-              <Badge>{p.daysPerWeek} days / week</Badge>
-            </div>
-          </div>
-          <div className="flex gap-3">
-            <div className="rounded-2xl bg-bg/40 px-5 py-3">
-              <div className="text-xs uppercase tracking-wider text-muted">Current</div>
-              <div className="font-display text-2xl font-bold">
-                {weight ?? '—'} <span className="text-sm font-medium text-muted">kg</span>
-              </div>
-            </div>
-            <div className="rounded-2xl bg-bg/40 px-5 py-3">
-              <div className="text-xs uppercase tracking-wider text-muted">Target</div>
-              <div className="font-display text-2xl font-bold text-lime">
-                {p.targetWeightKg} <span className="text-sm font-medium text-muted">kg</span>
-              </div>
-            </div>
-          </div>
+      <section className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-sm text-muted">{fmtDate(new Date(), { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+          <h1 className="mt-1 text-2xl font-semibold sm:text-3xl">
+            {greeting()}, {p.name}
+          </h1>
+          <p className="mt-1 text-sm text-muted">
+            {GOAL_LABEL[p.goal]} · <span className="capitalize">{p.experience}</span> · {p.daysPerWeek} days a week
+          </p>
         </div>
+        <p className="text-sm text-muted">
+          <span className="text-lg font-semibold tabular-nums text-fg">{weight ?? '—'}</span> kg
+          <span className="mx-2 text-muted/50">→</span>
+          <span className="text-lg font-semibold tabular-nums text-fg">{p.targetWeightKg}</span> kg target
+        </p>
       </section>
 
-      {/* Main cards */}
-      <section className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-        <StatCard label="This week" value={`${thisWeek.length}`} sub={`of ${planned} planned workouts`} icon={<Dumbbell className="h-4 w-4" />} />
-        <StatCard label="Streak" value={`${streak.current} wk`} sub={`Longest: ${streak.longest} week${streak.longest === 1 ? '' : 's'}`} icon={<Flame className="h-4 w-4" />} />
-        <StatCard label="Total volume" value={`${fmtNum(totalVolume >= 10000 ? Math.round(totalVolume / 100) / 10 : totalVolume)}${totalVolume >= 10000 ? 't' : ' kg'}`} sub={`${fin.length} workout${fin.length === 1 ? '' : 's'} logged`} icon={<TrendingUp className="h-4 w-4" />} />
-        <div className="card flex animate-fadeUp flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
-          <Ring value={thisWeek.length} max={planned} size={68} stroke={7} label="Weekly completion">
-            <span className="font-display text-base font-bold">{Math.min(100, Math.round((thisWeek.length / Math.max(1, planned)) * 100))}%</span>
-          </Ring>
-          <div className="min-w-0">
-            <div className="text-xs font-medium uppercase tracking-wider text-muted">Weekly goal</div>
-            <div className="mt-1 text-sm">{thisWeek.length >= planned ? 'Week complete 🎉' : `${planned - thisWeek.length} to go`}</div>
+      {/* Stats */}
+      <section className="card grid grid-cols-3 divide-x divide-line/60 p-0">
+        <div className="p-4 sm:p-5">
+          <div className="text-xs text-muted">This week</div>
+          <div className="mt-1 text-xl font-semibold tabular-nums sm:text-2xl">
+            {thisWeek.length}
+            <span className="text-sm font-normal text-muted">/{planned}</span>
+          </div>
+          <ProgressBar value={thisWeek.length} max={planned} className="mt-2 h-1" label="Weekly goal" />
+        </div>
+        <div className="p-4 sm:p-5">
+          <div className="text-xs text-muted">Streak</div>
+          <div className="mt-1 text-xl font-semibold tabular-nums sm:text-2xl">
+            {streak.current}
+            <span className="text-sm font-normal text-muted"> wk</span>
+          </div>
+          <div className="mt-1 text-xs text-muted">Best {streak.longest}</div>
+        </div>
+        <div className="p-4 sm:p-5">
+          <div className="text-xs text-muted">Volume</div>
+          <div className="mt-1 text-xl font-semibold tabular-nums sm:text-2xl">
+            {fmtNum(totalVolume >= 10000 ? Math.round(totalVolume / 100) / 10 : totalVolume)}
+            <span className="text-sm font-normal text-muted">{totalVolume >= 10000 ? ' t' : ' kg'}</span>
+          </div>
+          <div className="mt-1 text-xs text-muted">
+            {fin.length} workout{fin.length === 1 ? '' : 's'}
           </div>
         </div>
       </section>
@@ -103,17 +101,16 @@ export default function Dashboard() {
         {/* Today's workout */}
         <Card className="lg:col-span-2">
           <CardHeader
-            icon={<CalendarDays className="h-4 w-4" />}
             title="Today's workout"
             subtitle={WEEKDAYS[(new Date().getDay() + 6) % 7]}
             action={
-              <Link to="/plan" className="text-xs font-semibold text-muted hover:text-lime">
+              <Link to="/plan" className="text-xs text-muted hover:text-fg">
                 View plan
               </Link>
             }
           />
           {active ? (
-            <div className="flex flex-col items-start gap-3 rounded-xl bg-lime/10 p-4">
+            <div className="flex flex-col items-start gap-3 rounded-xl bg-surface2 p-4">
               <p className="font-semibold">You have a workout in progress: {active.title}</p>
               <Button onClick={() => navigate('/workout')}>
                 <Play className="h-4 w-4 fill-current" /> Resume workout
@@ -125,13 +122,13 @@ export default function Dashboard() {
             <div>
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h3 className="text-2xl font-bold">{today.title}</h3>
+                  <h3 className="text-xl font-semibold">{today.title}</h3>
                   <p className="flex items-center gap-1.5 text-sm text-muted">
                     <Clock className="h-3.5 w-3.5" /> ~{estimateMinutes(today, custom)} min · {today.exercises.length} exercises
                     {doneToday && <Badge tone="lime">Completed today</Badge>}
                   </p>
                 </div>
-                <Button size="lg" onClick={() => startDay(today.id)}>
+                <Button onClick={() => startDay(today.id)}>
                   <Play className="h-4 w-4 fill-current" /> Start Workout
                 </Button>
               </div>
@@ -140,9 +137,9 @@ export default function Dashboard() {
                   const ex = getExercise(pe.exerciseId, custom);
                   return (
                     <li key={pe.id} className="flex items-center gap-3 py-2.5">
-                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-surface2 text-xs font-bold text-muted">{i + 1}</span>
-                      <span className="min-w-0 flex-1 truncate text-sm font-medium">{ex?.name ?? 'Unknown exercise'}</span>
-                      <span className="text-sm text-muted">
+                      <span className="w-5 shrink-0 text-xs tabular-nums text-muted">{i + 1}</span>
+                      <span className="min-w-0 flex-1 truncate text-sm">{ex?.name ?? 'Unknown exercise'}</span>
+                      <span className="text-sm tabular-nums text-muted">
                         {pe.sets} × {fmtTarget(pe.repsMin, pe.repsMax, ex?.timed)}
                       </span>
                     </li>
@@ -153,7 +150,7 @@ export default function Dashboard() {
           ) : (
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h3 className="text-2xl font-bold">Rest day</h3>
+                <h3 className="text-xl font-semibold">Rest day</h3>
                 <p className="mt-1 text-sm text-muted">Recovery is where progress happens. Feel like moving anyway?</p>
               </div>
               <div className="flex gap-2">
@@ -170,54 +167,58 @@ export default function Dashboard() {
           )}
         </Card>
 
-        {/* Recovery + upcoming */}
-        <div className="flex flex-col gap-4">
-          <Card className={cx(reminder.tone === 'warn' && 'border-warn/40')}>
-            <CardHeader icon={<BatteryCharging className="h-4 w-4" />} title="Recovery" subtitle={reminder.title} />
-            <p className="text-sm text-muted">{reminder.body}</p>
-          </Card>
-          <Card>
-            <CardHeader icon={<ArrowRight className="h-4 w-4" />} title="Upcoming workout" />
+        {/* Recovery, upcoming, tip */}
+        <Card className="divide-y divide-line/60 py-1">
+          <div className="py-4">
+            <div className="flex items-center gap-2 text-xs text-muted">
+              <span className={cx('h-1.5 w-1.5 rounded-full', reminder.tone === 'warn' ? 'bg-warn' : 'bg-lime')} aria-hidden />
+              Recovery
+            </div>
+            <p className="mt-1.5 text-sm font-medium">{reminder.title}</p>
+            <p className="mt-0.5 text-sm text-muted">{reminder.body}</p>
+          </div>
+          <div className="py-4">
+            <div className="text-xs text-muted">Up next</div>
             {upcoming ? (
-              <div>
-                <p className="font-semibold">{upcoming.day.title}</p>
-                <p className="text-sm text-muted">
+              <>
+                <p className="mt-1.5 text-sm font-medium">{upcoming.day.title}</p>
+                <p className="mt-0.5 text-sm text-muted">
                   {upcoming.inDays === 1 ? 'Tomorrow' : WEEKDAYS[upcoming.day.weekday]} · {upcoming.day.exercises.length} exercises · ~{estimateMinutes(upcoming.day, custom)} min
                 </p>
-              </div>
+              </>
             ) : (
-              <p className="text-sm text-muted">No upcoming sessions scheduled.</p>
+              <p className="mt-1.5 text-sm text-muted">No upcoming sessions scheduled.</p>
             )}
-          </Card>
-          <Card>
-            <CardHeader icon={<Lightbulb className="h-4 w-4" />} title="Tip of the day" subtitle={tip.title} />
-            <p className="text-sm text-muted">{tip.body}</p>
-          </Card>
-        </div>
+          </div>
+          <div className="py-4">
+            <div className="text-xs text-muted">Tip</div>
+            <p className="mt-1.5 text-sm font-medium">{tip.title}</p>
+            <p className="mt-0.5 text-sm text-muted">{tip.body}</p>
+          </div>
+        </Card>
       </section>
 
       <section className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
-          <CardHeader icon={<Weight className="h-4 w-4" />} title="Body weight" subtitle="Last 90 days" action={<Link to="/progress" className="text-xs font-semibold text-muted hover:text-lime">Details</Link>} />
+          <CardHeader title="Body weight" subtitle="Last 90 days" action={<Link to="/progress" className="text-xs text-muted hover:text-fg">Details</Link>} />
           <TrendChart data={weightSeries} x="date" y="kg" name="Weight" unit="kg" emptyText="Log your weight to see your trend" />
           <div className="mt-4">
             <WeightLogger compact />
           </div>
         </Card>
         <Card>
-          <CardHeader icon={<Trophy className="h-4 w-4" />} title="Recent personal records" />
+          <CardHeader title="Recent personal records" />
           {recentPRs.length ? (
-            <ul className="space-y-2.5">
+            <ul className="divide-y divide-line/60">
               {recentPRs.map((pr) => {
                 const ex = getExercise(pr.exerciseId, custom);
                 return (
-                  <li key={pr.exerciseId} className="flex items-center gap-3 rounded-xl bg-surface2/60 px-3 py-2.5">
-                    <Medal className="h-4 w-4 shrink-0 text-lime" />
+                  <li key={pr.exerciseId} className="flex items-center gap-3 py-2.5">
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-sm font-semibold">{ex?.name ?? pr.exerciseId}</div>
+                      <div className="truncate text-sm">{ex?.name ?? pr.exerciseId}</div>
                       <div className="text-xs text-muted">{fmtDate(pr.date)}</div>
                     </div>
-                    <div className="text-right text-sm font-bold">{pr.weight > 0 ? `${pr.weight} kg × ${pr.reps}` : `${pr.reps} ${ex?.timed ? 's' : 'reps'}`}</div>
+                    <div className="text-right text-sm font-medium tabular-nums">{pr.weight > 0 ? `${pr.weight} kg × ${pr.reps}` : `${pr.reps} ${ex?.timed ? 's' : 'reps'}`}</div>
                   </li>
                 );
               })}
@@ -230,11 +231,11 @@ export default function Dashboard() {
 
       <section className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
-          <CardHeader icon={<TrendingUp className="h-4 w-4" />} title="Weekly activity" subtitle="Training minutes, last 7 days" />
+          <CardHeader title="Weekly activity" subtitle="Training minutes, last 7 days" />
           <BarSeries data={week} x="label" y="minutes" name="Minutes trained" unit="min" highlightLast emptyText="No workouts in the last 7 days" />
         </Card>
         <Card>
-          <CardHeader icon={<Target className="h-4 w-4" />} title="Body overview" />
+          <CardHeader title="Body overview" />
           <div className="[&_.grid]:grid-cols-2 [&_.grid]:lg:grid-cols-2">
             <BodyStats profile={p} weights={data.weights} />
           </div>

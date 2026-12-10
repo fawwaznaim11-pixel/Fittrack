@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Activity, ArrowDownRight, ArrowRight, ArrowUpRight, CalendarCheck2, Dumbbell, Flame, History, Medal, Trash2, TrendingUp, Weight } from 'lucide-react';
+import { Activity, ArrowDownRight, ArrowRight, ArrowUpRight, CalendarCheck2, Dumbbell, Flame, Medal, Trash2, TrendingUp } from 'lucide-react';
 import { useData } from '../store/data';
 import { useToast } from '../store/toast';
 import { Badge, Card, CardHeader, EmptyState, PageHeader, Segmented, Select, StatCard } from '../components/ui';
@@ -87,12 +87,12 @@ export default function ProgressPage() {
           <BarSeries data={series} x="label" y={metric} name={METRIC[metric].label} unit={METRIC[metric].unit} emptyText="No workouts in this period" />
         </Card>
         <Card>
-          <CardHeader icon={<Weight className="h-4 w-4" />} title="Body weight" subtitle={wChange != null ? `${wChange > 0 ? '+' : ''}${wChange} kg in this period` : 'Log regularly to see a trend'} />
+          <CardHeader title="Body weight" subtitle={wChange != null ? `${wChange > 0 ? '+' : ''}${wChange} kg in this period` : 'Log regularly to see a trend'} />
           <TrendChart data={weightData} x="date" y="kg" name="Weight" unit="kg" emptyText="No weight entries in this period" />
         </Card>
       </div>
 
-      <div className="mb-6 grid gap-4 lg:grid-cols-[1fr_380px]">
+      <div className="mb-6 grid grid-cols-1 gap-4 [&>*]:min-w-0 lg:grid-cols-[1fr_380px]">
         <Card>
           <CardHeader
             icon={<TrendingUp className="h-4 w-4" />}
@@ -116,7 +116,7 @@ export default function ProgressPage() {
           )}
         </Card>
         <Card>
-          <CardHeader icon={<Weight className="h-4 w-4" />} title="Weight log" />
+          <CardHeader title="Weight log" />
           <WeightLogger />
           <ul className="scrollbar-thin mt-4 max-h-64 space-y-1 overflow-y-auto pr-1">
             {[...data.weights].reverse().map((w, i, arr) => {
@@ -151,12 +151,12 @@ export default function ProgressPage() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
-          <CardHeader icon={<Medal className="h-4 w-4" />} title="Personal records" subtitle="Heaviest set per exercise, and change since your first session" />
+          <CardHeader title="Personal records" subtitle="Heaviest set per exercise, and change since your first session" />
           {prRows.length ? (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[11px] uppercase tracking-wider text-muted">
+                  <tr className="text-left text-[11px] text-muted">
                     <th className="pb-2 font-semibold">Exercise</th>
                     <th className="pb-2 font-semibold">Best</th>
                     <th className="hidden pb-2 font-semibold sm:table-cell">Est. 1RM</th>
@@ -185,7 +185,7 @@ export default function ProgressPage() {
           )}
         </Card>
         <Card>
-          <CardHeader icon={<History className="h-4 w-4" />} title="Workout history" />
+          <CardHeader title="Workout history" />
           <WorkoutHistory limit={8} />
         </Card>
       </div>

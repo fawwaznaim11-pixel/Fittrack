@@ -93,17 +93,17 @@ export default function Onboarding() {
               <BodyStats profile={p} />
               <div className="grid gap-3 text-sm sm:grid-cols-3">
                 <div className="rounded-xl bg-surface2/70 p-3.5">
-                  <div className="text-xs uppercase tracking-wider text-muted">Schedule</div>
+                  <div className="text-xs text-muted">Schedule</div>
                   <div className="mt-1 font-semibold">
                     {p.daysPerWeek} days × {p.durationMin} min
                   </div>
                 </div>
                 <div className="rounded-xl bg-surface2/70 p-3.5">
-                  <div className="text-xs uppercase tracking-wider text-muted">Level</div>
+                  <div className="text-xs text-muted">Level</div>
                   <div className="mt-1 font-semibold capitalize">{p.experience}</div>
                 </div>
                 <div className="rounded-xl bg-surface2/70 p-3.5">
-                  <div className="text-xs uppercase tracking-wider text-muted">Equipment</div>
+                  <div className="text-xs text-muted">Equipment</div>
                   <div className="mt-1 font-semibold">{eq.filter((e) => e.id !== 'none').length || 'Bodyweight'} {eq.filter((e) => e.id !== 'none').length ? 'items' : 'only'}</div>
                 </div>
               </div>

@@ -21,14 +21,14 @@ export function Button({
       {...rest}
       disabled={disabled || loading}
       className={cx(
-        'inline-flex select-none items-center justify-center gap-2 rounded-xl font-semibold transition active:scale-[.98] disabled:pointer-events-none disabled:opacity-50',
+        'inline-flex select-none items-center justify-center gap-2 rounded-xl font-medium transition active:scale-[.98] disabled:pointer-events-none disabled:opacity-50',
         size === 'sm' && 'h-8 px-3 text-xs',
         size === 'md' && 'h-10 px-4 text-sm',
         size === 'lg' && 'h-12 px-6 text-base',
         size === 'icon' && 'h-9 w-9',
-        variant === 'primary' && 'bg-lime text-onlime hover:brightness-110',
+        variant === 'primary' && 'bg-lime text-onlime hover:brightness-105',
         variant === 'secondary' && 'bg-surface2 text-fg hover:bg-line/70',
-        variant === 'outline' && 'border border-line bg-transparent text-fg hover:border-lime/50 hover:text-lime',
+        variant === 'outline' && 'border border-line bg-transparent text-fg hover:bg-surface2',
         variant === 'ghost' && 'text-muted hover:bg-surface2 hover:text-fg',
         variant === 'danger' && 'bg-danger/15 text-danger hover:bg-danger/25',
         className,
@@ -44,19 +44,18 @@ export function Button({
 
 export function Card({ className, children, ...rest }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div {...rest} className={cx('card animate-fadeUp', className)}>
+    <div {...rest} className={cx('card', className)}>
       {children}
     </div>
   );
 }
 
-export function CardHeader({ title, subtitle, icon, action }: { title: ReactNode; subtitle?: ReactNode; icon?: ReactNode; action?: ReactNode }) {
+export function CardHeader({ title, subtitle, action }: { title: ReactNode; subtitle?: ReactNode; icon?: ReactNode; action?: ReactNode }) {
   return (
     <div className="mb-4 flex items-start justify-between gap-3">
       <div className="flex min-w-0 items-center gap-3">
-        {icon && <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-lime/10 text-lime">{icon}</div>}
         <div className="min-w-0">
-          <h3 className="truncate text-base font-semibold">{title}</h3>
+          <h3 className="truncate text-[15px] font-semibold">{title}</h3>
           {subtitle && <p className="truncate text-xs text-muted">{subtitle}</p>}
         </div>
       </div>
@@ -71,12 +70,12 @@ export function Badge({ tone = 'neutral', children, className }: { tone?: 'neutr
   return (
     <span
       className={cx(
-        'inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold',
+        'inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[11px] font-medium',
         tone === 'neutral' && 'bg-surface2 text-muted',
-        tone === 'lime' && 'bg-lime/15 text-lime',
+        tone === 'lime' && 'bg-surface2 text-fg/85',
         tone === 'warn' && 'bg-warn/15 text-warn',
         tone === 'danger' && 'bg-danger/15 text-danger',
-        tone === 'info' && 'bg-info/15 text-info',
+        tone === 'info' && 'bg-surface2 text-muted',
         className,
       )}
     >
@@ -202,9 +201,9 @@ export function Segmented<T extends string | number>({ options, value, onChange,
           aria-selected={o.value === value}
           onClick={() => onChange(o.value)}
           className={cx(
-            'rounded-lg font-semibold transition',
+            'rounded-lg font-medium transition',
             size === 'sm' ? 'px-2.5 py-1 text-xs' : 'px-3.5 py-1.5 text-sm',
-            o.value === value ? 'bg-lime text-onlime shadow' : 'text-muted hover:text-fg',
+            o.value === value ? 'bg-bg text-fg shadow-sm' : 'text-muted hover:text-fg',
           )}
         >
           {o.label}
@@ -223,7 +222,7 @@ export function OptionTile({ selected, onClick, title, description, icon }: { se
       onClick={onClick}
       className={cx(
         'flex w-full items-start gap-3 rounded-xl border p-3.5 text-left transition',
-        selected ? 'border-lime bg-lime/10' : 'border-line bg-surface2/60 hover:border-muted/50',
+        selected ? 'border-lime/80 bg-surface2' : 'border-line hover:border-muted/50',
       )}
     >
       {icon && <span className={cx('mt-0.5', selected ? 'text-lime' : 'text-muted')}>{icon}</span>}
@@ -277,23 +276,20 @@ export function Spinner({ label = 'Loading…' }: { label?: string }) {
 
 export function EmptyState({ icon, title, description, action }: { icon: ReactNode; title: string; description?: string; action?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-line px-6 py-10 text-center">
-      <div className="mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-surface2 text-muted">{icon}</div>
-      <p className="font-semibold">{title}</p>
+    <div className="flex flex-col items-center justify-center rounded-2xl px-6 py-10 text-center">
+      <div className="mb-3 text-muted/70 [&_svg]:h-5 [&_svg]:w-5">{icon}</div>
+      <p className="font-medium">{title}</p>
       {description && <p className="mt-1 max-w-sm text-sm text-muted">{description}</p>}
       {action && <div className="mt-4">{action}</div>}
     </div>
   );
 }
 
-export function StatCard({ label, value, sub, icon, accent }: { label: string; value: ReactNode; sub?: ReactNode; icon?: ReactNode; accent?: boolean }) {
+export function StatCard({ label, value, sub }: { label: string; value: ReactNode; sub?: ReactNode; icon?: ReactNode; accent?: boolean }) {
   return (
-    <div className={cx('card animate-fadeUp relative overflow-hidden', accent && 'glow')}>
-      <div className="flex items-center justify-between">
-        <span className="text-xs font-medium uppercase tracking-wider text-muted">{label}</span>
-        {icon && <span className="text-lime">{icon}</span>}
-      </div>
-      <div className="mt-2 font-display text-2xl font-bold sm:text-3xl">{value}</div>
+    <div className="card relative overflow-hidden">
+      <span className="text-xs text-muted">{label}</span>
+      <div className="mt-1.5 text-2xl font-semibold tabular-nums sm:text-[28px]">{value}</div>
       {sub && <div className="mt-1 text-xs text-muted">{sub}</div>}
     </div>
   );
@@ -301,9 +297,9 @@ export function StatCard({ label, value, sub, icon, accent }: { label: string; v
 
 export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 className="text-2xl font-bold sm:text-3xl">{title}</h1>
+        <h1 className="text-2xl font-semibold sm:text-[28px]">{title}</h1>
         {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
       </div>
       {action && <div className="flex flex-wrap gap-2">{action}</div>}
@@ -330,27 +326,27 @@ export function Modal({ open, onClose, title, children, footer, size = 'md' }: {
   }, [open, onClose]);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-[90] flex items-end justify-center bg-black/60 backdrop-blur-sm sm:items-center sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="fixed inset-0 z-[90] flex items-end justify-center bg-black/60 sm:items-center sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div
         ref={ref}
         tabIndex={-1}
         role="dialog"
         aria-modal="true"
         className={cx(
-          'flex max-h-[92vh] w-full animate-pop flex-col rounded-t-2xl border border-line bg-surface shadow-2xl focus:outline-none sm:rounded-2xl',
+          'flex max-h-[92vh] w-full animate-pop flex-col rounded-t-2xl border border-line/60 bg-surface shadow-2xl focus:outline-none sm:rounded-2xl',
           size === 'sm' && 'sm:max-w-md',
           size === 'md' && 'sm:max-w-xl',
           size === 'lg' && 'sm:max-w-3xl',
         )}
       >
-        <div className="flex items-center justify-between border-b border-line px-5 py-4">
+        <div className="flex items-center justify-between px-5 pb-2 pt-4">
           <h2 className="text-lg font-semibold">{title}</h2>
           <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close dialog">
             <X className="h-5 w-5" />
           </Button>
         </div>
         <div className="scrollbar-thin overflow-y-auto px-5 py-4">{children}</div>
-        {footer && <div className="flex justify-end gap-2 border-t border-line px-5 py-3">{footer}</div>}
+        {footer && <div className="flex justify-end gap-2 px-5 pb-4 pt-3">{footer}</div>}
       </div>
     </div>
   );

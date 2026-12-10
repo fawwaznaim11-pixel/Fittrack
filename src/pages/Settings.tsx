@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Cloud, Database, Download, HardDrive, LogOut, Moon, Save, Sun, Trash2, Upload, User } from 'lucide-react';
+import { Download, LogOut, Moon, Save, Sun, Trash2, Upload } from 'lucide-react';
 import type { Profile, UserData } from '../types';
 import { useData } from '../store/data';
 import { useAuth } from '../store/auth';
@@ -99,10 +99,10 @@ export default function SettingsPage() {
         }
       />
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_360px]">
-        <div className="space-y-4">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_360px]">
+        <div className="min-w-0 space-y-4">
           <Card>
-            <CardHeader icon={<User className="h-4 w-4" />} title="Profile" subtitle={dirty ? 'Unsaved changes' : 'All changes saved'} />
+            <CardHeader title="Profile" subtitle={dirty ? 'Unsaved changes' : 'All changes saved'} />
             <Segmented
               className="mb-5 flex w-full overflow-x-auto [&>button]:flex-1"
               value={tab}
@@ -160,7 +160,7 @@ export default function SettingsPage() {
           </Card>
 
           <Card>
-            <CardHeader icon={auth.mode === 'cloud' ? <Cloud className="h-4 w-4" /> : <HardDrive className="h-4 w-4" />} title="Account" subtitle={auth.mode === 'cloud' ? auth.user?.email ?? '' : 'Local mode — data stays on this device'} />
+            <CardHeader title="Account" subtitle={auth.mode === 'cloud' ? auth.user?.email ?? '' : 'Local mode — data stays on this device'} />
             {auth.mode === 'local' && <p className="mb-4 text-xs text-muted">To enable sign-up, login, password recovery and cloud sync across devices, configure Supabase (see README → “Connecting Supabase”).</p>}
             <Button variant="secondary" className="w-full" onClick={auth.signOut}>
               <LogOut className="h-4 w-4" /> {auth.mode === 'cloud' ? 'Log out' : 'Exit to welcome screen'}
@@ -168,7 +168,7 @@ export default function SettingsPage() {
           </Card>
 
           <Card>
-            <CardHeader icon={<Database className="h-4 w-4" />} title="Your data" />
+            <CardHeader title="Your data" />
             <div className="space-y-2">
               <Button variant="secondary" className="w-full" onClick={exportData}>
                 <Download className="h-4 w-4" /> Export backup (JSON)

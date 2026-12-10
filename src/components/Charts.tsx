@@ -19,7 +19,7 @@ function Tip({ active, payload, label, unit, name }: TooltipProps<number, string
 
 function Empty({ height, text }: { height: number; text: string }) {
   return (
-    <div className="grid place-items-center rounded-xl border border-dashed border-line text-center text-sm text-muted" style={{ height }}>
+    <div className="grid place-items-center rounded-xl bg-surface2/40 text-center text-sm text-muted" style={{ height }}>
       <div className="flex flex-col items-center gap-2">
         <BarChart3 className="h-6 w-6" />
         {text}
