@@ -19,7 +19,7 @@ export default function LibraryPage() {
   const toast = useToast();
   const confirm = useConfirm();
   const [q, setQ] = useState('');
-  const [muscle, setMuscle] = useState<MuscleGroup | 'all'>('all');
+  const [muscle, setMuscle] = useState<MuscleGroup | 'all' | 'rugby'>('all');
   const [equip, setEquip] = useState<EquipFilter>('all');
   const [difficulty, setDifficulty] = useState<Difficulty | 'all'>('all');
   const [type, setType] = useState<ExerciseType | 'all'>('all');
@@ -33,7 +33,7 @@ export default function LibraryPage() {
     const ql = q.trim().toLowerCase();
     return all.filter((e) => {
       if (ql && !e.name.toLowerCase().includes(ql) && !MUSCLE_LABEL[e.muscle].toLowerCase().includes(ql)) return false;
-      if (muscle !== 'all' && e.muscle !== muscle) return false;
+      if (muscle === 'rugby' ? e.sport !== 'rugby' : muscle !== 'all' && e.muscle !== muscle) return false;
       if (difficulty !== 'all' && e.difficulty !== difficulty) return false;
       if (type !== 'all' && e.type !== type) return false;
       if (favOnly && !data.favourites.includes(e.id)) return false;
@@ -125,14 +125,14 @@ export default function LibraryPage() {
       )}
 
       <div className="scrollbar-thin -mx-4 mb-5 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0">
-        {(['all', ...MUSCLE_ORDER] as (MuscleGroup | 'all')[]).map((m) => (
+        {(['all', 'rugby', ...MUSCLE_ORDER] as (MuscleGroup | 'all' | 'rugby')[]).map((m) => (
           <button
             key={m}
             onClick={() => setMuscle(m)}
             aria-pressed={muscle === m}
             className={cx('shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition', muscle === m ? 'border-fg bg-fg text-bg' : 'border-line bg-surface text-muted hover:text-fg')}
           >
-            {m === 'all' ? 'All' : MUSCLE_LABEL[m]} <span className="opacity-60">{m === 'all' ? all.length : counts[m]}</span>
+            {m === 'all' ? 'All' : m === 'rugby' ? 'Rugby' : MUSCLE_LABEL[m]} <span className="opacity-60">{m === 'all' ? all.length : m === 'rugby' ? all.filter((e) => e.sport === 'rugby').length : counts[m]}</span>
           </button>
         ))}
       </div>

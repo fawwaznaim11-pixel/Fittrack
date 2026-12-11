@@ -16,6 +16,7 @@ import ProgressPage from './pages/Progress';
 import MeasurementsPage from './pages/Measurements';
 import NutritionPage from './pages/Nutrition';
 import SettingsPage from './pages/Settings';
+import RugbyPage from './pages/Rugby';
 import PwaUpdate from './components/PwaUpdate';
 
 function FullScreen({ children }: { children: React.ReactNode }) {
@@ -52,6 +53,7 @@ function AppData() {
         <Route path="/plan" element={<PlanPage />} />
         <Route path="/workout" element={<WorkoutPage />} />
         <Route path="/library" element={<LibraryPage />} />
+        <Route path="/rugby" element={<RugbyPage />} />
         <Route path="/equipment" element={<EquipmentPage />} />
         <Route path="/progress" element={<ProgressPage />} />
         <Route path="/measurements" element={<MeasurementsPage />} />

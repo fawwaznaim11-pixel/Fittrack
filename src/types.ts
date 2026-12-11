@@ -81,7 +81,8 @@ export type EquipmentId =
   | 'yoga_mat'
   | 'jump_rope'
   | 'gym_bench'
-  | 'foam_roller';
+  | 'foam_roller'
+  | 'rugby_ball';
 
 /** Abstract requirement tokens; each resolves to one or more concrete equipment ids. */
 export type Req =
@@ -103,7 +104,11 @@ export type Req =
   | 'rope'
   | 'plate'
   | 'pushupbars'
-  | 'roller';
+  | 'roller'
+  | 'ball';
+
+/** Rugby position groups used by the rugby programmes. */
+export type RugbyPosition = 'forward' | 'scrum_half' | 'back';
 
 export interface Exercise {
   id: string;
@@ -123,6 +128,10 @@ export interface Exercise {
   instructions: string[];
   mistakes: string[];
   custom?: boolean;
+  /** Sport-specific drills are kept out of the general plan generator. */
+  sport?: 'rugby';
+  /** Rugby positions the drill is most useful for. */
+  positions?: RugbyPosition[];
 }
 
 export interface UserEquipment {
@@ -311,6 +320,7 @@ export interface Settings {
   autoStartRest: boolean;
   timerSound: boolean;
   defaultRestSec: number;
+  rugbyPosition?: RugbyPosition;
 }
 
 export interface UserData {

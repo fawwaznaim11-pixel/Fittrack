@@ -16,11 +16,12 @@ export function ExerciseDemo({ exercise, className }: { exercise: Exercise; clas
   useEffect(() => {
     setFrame(0);
   }, [exercise.id]);
+  const hasImages = !!imgs;
   useEffect(() => {
-    if (!imgs || !playing) return;
+    if (!hasImages || !playing) return;
     const t = setInterval(() => setFrame((f) => 1 - f), 1400);
     return () => clearInterval(t);
-  }, [imgs, playing]);
+  }, [hasImages, playing]);
 
   if (!imgs)
     return (

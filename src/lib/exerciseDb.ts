@@ -1,11 +1,19 @@
 import { EXERCISES } from '../data/exercises';
+import { RUGBY_EXERCISES } from '../data/rugby';
 import { canPerform } from '../data/equipment';
 import type { Difficulty, Exercise, Pattern, Profile, StressTag, UserEquipment } from '../types';
 
-const BUILTIN = new Map(EXERCISES.map((e) => [e.id, e]));
+const LIBRARY = [...EXERCISES, ...RUGBY_EXERCISES];
+const BUILTIN = new Map(LIBRARY.map((e) => [e.id, e]));
 
+/** The whole library: general exercises, sport drills and the user's custom exercises. */
 export function allExercises(custom: Exercise[]): Exercise[] {
-  return custom.length ? [...EXERCISES, ...custom] : EXERCISES;
+  return custom.length ? [...LIBRARY, ...custom] : LIBRARY;
+}
+
+/** General training exercises only (no sport-specific drills) — what the plan generator uses. */
+export function generalExercises(custom: Exercise[]): Exercise[] {
+  return allExercises(custom).filter((e) => !e.sport);
 }
 
 export function getExercise(id: string, custom: Exercise[] = []): Exercise | undefined {
@@ -83,7 +91,8 @@ export interface AltContext {
 
 /** Ranked alternatives for an exercise: same pattern first, then related patterns. */
 export function alternatives(ex: Exercise, ctx: AltContext, limit = 6): Exercise[] {
-  const pool = allExercises(ctx.custom).filter((e) => e.id !== ex.id);
+  // Sport drills are only offered as alternatives to other sport drills.
+  const pool = allExercises(ctx.custom).filter((e) => e.id !== ex.id && (!e.sport || e.sport === ex.sport));
   const related = new Set(PATTERN_FALLBACK[ex.pattern]);
   const scored = pool
     .map((e) => {

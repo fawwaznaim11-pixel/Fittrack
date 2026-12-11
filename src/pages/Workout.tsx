@@ -39,6 +39,7 @@ import { lastWeight, recommend } from '../lib/progression';
 import { finished, prsInSession, sessionTotals } from '../lib/stats';
 import { currentWeight, estimateCalories } from '../lib/calculations';
 import { todaysDay } from '../lib/plan';
+import { rugbyProgramme } from '../lib/rugby';
 import { MUSCLE_LABEL } from '../data/exercises';
 import { WEEKDAYS, cx, fmtClock, fmtDuration, fmtNum, fmtTarget, uid, weekdayIndex } from '../lib/utils';
 
@@ -213,6 +214,7 @@ export default function WorkoutPage() {
   const toast = useToast();
   const started = useRef(false);
   const dayParam = params.get('day');
+  const rugbyParam = params.get('rugby');
 
   const start = useCallback(
     (day: PlanDay | null) => {
@@ -223,11 +225,13 @@ export default function WorkoutPage() {
           return ex ? buildExercise(ex, pe, data.sessions, exp) : null;
         })
         .filter((x): x is SessionExercise => !!x);
-      setActive({ id: uid(), planDayId: day?.id ?? null, title: day?.title ?? 'Quick Workout', startedAt: new Date().toISOString(), endedAt: null, exercises, feedback: null, caloriesEstimate: null });
+      // Rugby sessions started from the Rugby page aren't plan days, so they don't link to one.
+      const planDayId = day && data.plan?.days.some((d) => d.id === day.id) ? day.id : null;
+      setActive({ id: uid(), planDayId, title: day?.title ?? 'Quick Workout', startedAt: new Date().toISOString(), endedAt: null, exercises, feedback: null, caloriesEstimate: null });
       setSummaryId(null);
       toast(`${day?.title ?? 'Quick workout'} started — let's go!`);
     },
-    [custom, data.profile, data.sessions, setActive, toast],
+    [custom, data.profile, data.plan, data.sessions, setActive, toast],
   );
 
   useEffect(() => {
@@ -241,6 +245,19 @@ export default function WorkoutPage() {
     }
     setParams({}, { replace: true });
   }, [dayParam, active, data.plan, start, setParams]);
+
+  useEffect(() => {
+    if (!rugbyParam) return;
+    const pos = data.settings.rugbyPosition;
+    if (!active && !started.current && pos) {
+      const day = rugbyProgramme(pos, { custom, equipment: data.equipment, profile: data.profile }).find((d) => d.id === rugbyParam);
+      if (day) {
+        started.current = true;
+        start(day);
+      }
+    }
+    setParams({}, { replace: true });
+  }, [rugbyParam, active, data.settings.rugbyPosition, data.equipment, data.profile, custom, start, setParams]);
 
   if (summaryId) {
     const s = data.sessions.find((x) => x.id === summaryId);

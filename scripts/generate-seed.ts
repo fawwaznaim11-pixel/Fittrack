@@ -1,7 +1,10 @@
 // Generates supabase/seed.sql from the built-in exercise library and equipment catalogue.
 // Usage: npm run seed:sql
 import { writeFileSync } from 'node:fs';
-import { EXERCISES } from '../src/data/exercises';
+import { EXERCISES as GENERAL } from '../src/data/exercises';
+import { RUGBY_EXERCISES } from '../src/data/rugby';
+
+const EXERCISES = [...GENERAL, ...RUGBY_EXERCISES];
 import { EQUIPMENT } from '../src/data/equipment';
 
 const q = (s: string) => `'${s.replace(/'/g, "''")}'`;

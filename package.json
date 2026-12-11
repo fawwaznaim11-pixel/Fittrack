@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
-    "seed:sql": "tsx scripts/generate-seed.ts"
+    "seed:sql": "tsx scripts/generate-seed.ts",
+    "rugby:art": "tsx scripts/generate-rugby-art.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

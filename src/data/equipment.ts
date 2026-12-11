@@ -32,6 +32,7 @@ export const EQUIPMENT: EquipmentDef[] = [
   { id: 'jump_rope', name: 'Jump rope', category: 'Other', description: 'Skipping rope for conditioning.' },
   { id: 'gym_bench', name: 'Gym bench', category: 'Other', description: 'Flat or adjustable bench.' },
   { id: 'foam_roller', name: 'Foam roller', category: 'Other', description: 'For warm-ups and recovery.' },
+  { id: 'rugby_ball', name: 'Rugby ball', category: 'Other', description: 'For passing, kicking, catching and ball-carry drills.' },
 ];
 
 export const EQUIPMENT_BY_ID = Object.fromEntries(EQUIPMENT.map((e) => [e.id, e])) as Record<EquipmentId, EquipmentDef>;
@@ -57,6 +58,7 @@ export const REQ_SOURCES: Record<Req, EquipmentId[]> = {
   plate: ['weight_plates', 'dumbbells', 'adjustable_dumbbells', 'kettlebell'],
   pushupbars: ['pushup_bars'],
   roller: ['foam_roller'],
+  ball: ['rugby_ball'],
 };
 
 export const REQ_LABEL: Record<Req, string> = {
@@ -79,6 +81,7 @@ export const REQ_LABEL: Record<Req, string> = {
   plate: 'Plate or any free weight',
   pushupbars: 'Push-up bars',
   roller: 'Foam roller',
+  ball: 'Rugby ball',
 };
 
 /** Total count of dumbbells the user owns (adjustables count as pieces too). */

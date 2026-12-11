@@ -17,6 +17,7 @@ import {
   X,
 } from 'lucide-react';
 import { useData } from '../../store/data';
+import RugbyBallIcon from '../RugbyBallIcon';
 import { useAuth } from '../../store/auth';
 import { cx, fmtDuration } from '../../lib/utils';
 
@@ -25,6 +26,7 @@ export const NAV = [
   { to: '/plan', label: 'My Workout Plan', icon: CalendarRange },
   { to: '/workout', label: 'Start Workout', icon: Play },
   { to: '/library', label: 'Exercise Library', icon: Library },
+  { to: '/rugby', label: 'Rugby', icon: RugbyBallIcon },
   { to: '/equipment', label: 'Equipment', icon: Dumbbell },
   { to: '/progress', label: 'Progress Tracker', icon: LineChart },
   { to: '/measurements', label: 'Body Measurements', icon: Ruler },
@@ -161,7 +163,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
       {/* Mobile bottom bar */}
       <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line/50 bg-bg/95 px-2 pb-[max(env(safe-area-inset-bottom),6px)] pt-1.5 backdrop-blur lg:hidden" aria-label="Quick">
-        {[NAV[0], NAV[1], NAV[2], NAV[5], NAV[7]].map(({ to, label, icon: Icon }) => (
+        {[NAV[0], NAV[1], NAV[2], NAV[6], NAV[8]].map(({ to, label, icon: Icon }) => (
           <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => cx('flex flex-col items-center gap-0.5 rounded-lg py-1.5 text-[10px] font-medium', isActive ? 'text-fg' : 'text-muted')}>
             {to === '/workout' ? (
               <span className="grid h-9 w-9 place-items-center rounded-full bg-lime text-onlime">

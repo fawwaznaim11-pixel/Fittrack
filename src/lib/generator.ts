@@ -12,7 +12,7 @@ import type {
   UserEquipment,
   WorkoutPlan,
 } from '../types';
-import { allExercises, diffRank, isAvoided, PATTERN_FALLBACK } from './exerciseDb';
+import { allExercises, diffRank, generalExercises, isAvoided, PATTERN_FALLBACK } from './exerciseDb';
 import { mulberry32, uid } from './utils';
 
 // ───────────────────────── Split metadata ─────────────────────────
@@ -278,7 +278,7 @@ export interface GenContext {
 }
 
 function candidatePool(ctx: GenContext): Exercise[] {
-  return allExercises(ctx.custom).filter((e) => canPerform(e.requires, ctx.equipment) && !isAvoided(e, ctx.profile));
+  return generalExercises(ctx.custom).filter((e) => canPerform(e.requires, ctx.equipment) && !isAvoided(e, ctx.profile));
 }
 
 function pickExercise(

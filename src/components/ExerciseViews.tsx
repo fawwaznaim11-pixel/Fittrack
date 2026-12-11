@@ -4,6 +4,7 @@ import type { Exercise } from '../types';
 import { useData } from '../store/data';
 import { Badge, Button, Modal } from './ui';
 import BodyMap from './BodyMap';
+import { POSITION_LABEL } from '../data/rugby';
 import { ExerciseDemo, ExerciseThumb } from './ExerciseDemo';
 import { exerciseImages } from '../data/exerciseImages';
 import { MUSCLE_LABEL } from '../data/exercises';
@@ -95,6 +96,9 @@ export function ExerciseDetailModal({ exercise, onClose, onSelect }: { exercise:
             </Badge>
             <Badge className="capitalize">{ex.type}</Badge>
             {ex.unilateral && <Badge tone="info">Unilateral</Badge>}
+            {ex.positions?.map((p) => (
+              <Badge key={p}>{POSITION_LABEL[p]}</Badge>
+            ))}
             {ex.custom && <Badge tone="info">Custom</Badge>}
           </div>
         </div>
