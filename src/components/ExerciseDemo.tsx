@@ -10,16 +10,19 @@ const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('
 /** Start/end photos of an exercise that alternate like a slow animation. Falls back to the muscle map. */
 export function ExerciseDemo({ exercise, className }: { exercise: Exercise; className?: string }) {
   const imgs = exerciseImages(exercise.id);
-  const [frame, setFrame] = useState(0);
-  const [playing, setPlaying] = useState(() => !reducedMotion());
+  const photo = imgs?.photo;
+  // -1 = the real photo, 0/1 = start/end frames.
+  const [frame, setFrame] = useState(photo ? -1 : 0);
+  const [playing, setPlaying] = useState(() => !photo && !reducedMotion());
 
   useEffect(() => {
-    setFrame(0);
-  }, [exercise.id]);
+    setFrame(photo ? -1 : 0);
+    setPlaying(!photo && !reducedMotion());
+  }, [exercise.id, photo]);
   const hasImages = !!imgs;
   useEffect(() => {
     if (!hasImages || !playing) return;
-    const t = setInterval(() => setFrame((f) => 1 - f), 1400);
+    const t = setInterval(() => setFrame((f) => (f === 0 ? 1 : 0)), 1400);
     return () => clearInterval(t);
   }, [hasImages, playing]);
 
@@ -30,8 +33,20 @@ export function ExerciseDemo({ exercise, className }: { exercise: Exercise; clas
       </div>
     );
 
+  const tabs: { label: string; i: number }[] = [...(photo ? [{ label: 'Photo', i: -1 }] : []), { label: 'Start', i: 0 }, { label: 'End', i: 1 }];
+
   return (
     <figure className={clsx('relative overflow-hidden rounded-2xl bg-black', className)}>
+      {photo && (
+        <img
+          src={photo.src}
+          alt={`${exercise.name} — photo`}
+          loading="lazy"
+          decoding="async"
+          className={clsx('absolute inset-0 h-full w-full object-cover transition-opacity duration-500', frame === -1 ? 'opacity-100' : 'opacity-0')}
+          aria-hidden={frame !== -1}
+        />
+      )}
       {imgs.frames.map((src, i) => (
         <img
           key={src}
@@ -44,7 +59,7 @@ export function ExerciseDemo({ exercise, className }: { exercise: Exercise; clas
         />
       ))}
       <div className="absolute inset-x-0 bottom-0 flex items-center gap-1 bg-gradient-to-t from-black/70 to-transparent p-2 pt-6">
-        {(['Start', 'End'] as const).map((label, i) => (
+        {tabs.map(({ label, i }) => (
           <button
             key={label}
             onClick={() => {
@@ -57,10 +72,27 @@ export function ExerciseDemo({ exercise, className }: { exercise: Exercise; clas
             {label}
           </button>
         ))}
-        <button onClick={() => setPlaying((p) => !p)} className="ml-auto rounded-full p-1.5 text-white/80 hover:text-white" aria-label={playing ? 'Pause' : 'Play'}>
+        <button
+          onClick={() => {
+            if (!playing && frame === -1) setFrame(0);
+            setPlaying((p) => !p);
+          }}
+          className="ml-auto rounded-full p-1.5 text-white/80 hover:text-white"
+          aria-label={playing ? 'Pause' : 'Play start and end positions'}
+        >
           {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
         </button>
       </div>
+      {photo && frame === -1 && (
+        <figcaption className="absolute bottom-11 right-2 max-w-[70%] truncate rounded-full bg-black/60 px-2 py-0.5 text-[10px] text-white/85">
+          <a href={photo.credit.source} target="_blank" rel="noopener noreferrer" className="hover:underline">
+            Photo: {photo.credit.author} · {photo.credit.license}
+          </a>
+        </figcaption>
+      )}
+      {photo?.similar && frame === -1 && (
+        <figcaption className="absolute left-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-[10px] text-white/85">Skill in action — see Start/End for the drill</figcaption>
+      )}
       {imgs.similar && <figcaption className="absolute left-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-[10px] text-white/85">Similar variation shown</figcaption>}
     </figure>
   );
@@ -75,5 +107,5 @@ export function ExerciseThumb({ exercise, className }: { exercise: Exercise; cla
         <BodyMap primary={exercise.muscle} secondary={exercise.secondary} className="h-full" showBack={false} />
       </div>
     );
-  return <img src={imgs.frames[1]} alt="" loading="lazy" decoding="async" className={clsx('h-full w-full object-cover', className)} />;
+  return <img src={imgs.photo?.src ?? imgs.frames[1]} alt="" loading="lazy" decoding="async" className={clsx('h-full w-full object-cover', className)} />;
 }
